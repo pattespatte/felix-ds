@@ -225,7 +225,7 @@
     --fkds-color-footer-text-primary: #ffffff;
     --fkds-focus-indicator-color: #1b1e23;
     --fkds-focus-indicator-color-background: #ffffff;
-    --fkui-theme-default-version: "6.65.0";
+    --fkui-theme-default-version: "6.66.1";
     color-scheme: light;
     --f-font-family: "Noto Sans", system-ui, sans-serif;
     --f-font-weight-bold: 600;
@@ -801,7 +801,7 @@
     --fkds-color-footer-text-primary: #ffffff;
     --fkds-focus-indicator-color: #ffffff;
     --fkds-focus-indicator-color-background: #1b1e23;
-    --fkui-theme-default-version: "6.65.0";
+    --fkui-theme-default-version: "6.66.1";
     color-scheme: dark;
     --f-font-family: "Noto Sans", system-ui, sans-serif;
     --f-font-weight-bold: 600;
