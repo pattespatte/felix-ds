@@ -123,10 +123,16 @@ jobs:
           BRANCH="fkui-currency/${FKUI_NEW}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+          # A re-run of the same version (failed gate, manual retry) finds the
+          # branch already on the remote from the earlier attempt, so a plain
+          # push is rejected as a non-fast-forward. Recreate the branch from
+          # this run's main and replace the bot's own commit. The lease keeps
+          # the push from clobbering anything a human added to the branch.
+          git fetch origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" || true
+          git checkout -B "$BRANCH"
           git add package.json bun.lockb dist/ tokens/
           git commit -m "chore(deps): bump @fkui/* ${FKUI_OLD} -> ${FKUI_NEW}, rebuild dist and tokens (currency run)"
-          git push origin "$BRANCH"
+          git push --force-with-lease origin "$BRANCH"
           BODY="Scheduled FKUI-currency run. Dev pins bumped ${FKUI_OLD} → ${FKUI_NEW} via \`bun run fkui upgrade\`, the prebuilt dist rebuilt (\`bun run build:theme\`) and the token files regenerated (\`bun run tokens:build\`) so main never gets pins without matching dist and tokens, and the full release gate passed on ubuntu-24.04: parity tests, build, vue-tsc, 45 chromium comparisons, 60 firefox/webkit cross-browser comparisons, 32 axe scans. Peer range \`>=6.57.0 <7.0.0\` still covers the new version. Review, merge, then cut the next release per docs/release.en.md."
           if [ -n "$FKUI_COMPONENTS_ADDED" ]; then
             BODY="$BODY"$'\n\n'"New @fkui/vue components in ${FKUI_NEW}: ${FKUI_COMPONENTS_ADDED}. The playground does not demo them yet – fkuiComponentLinks.ts, the demos and navigation need entries."
@@ -134,11 +140,18 @@ jobs:
           if [ -n "$FKUI_COMPONENTS_REMOVED" ]; then
             BODY="$BODY"$'\n\n'"Removed @fkui/vue components in ${FKUI_NEW}: ${FKUI_COMPONENTS_REMOVED}. Playground demos referencing them need updating."
           fi
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "chore(deps): bump @fkui/* to ${FKUI_NEW}" \
-            --body "$BODY"
+          # The push above already refreshed the branch when a pull request is
+          # open, and `gh pr create` errors on an existing head. Only open one
+          # when there is none.
+          if gh pr view "$BRANCH" >/dev/null 2>&1; then
+            echo "Pull request for ${BRANCH} already exists – the push updated it"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(deps): bump @fkui/* to ${FKUI_NEW}" \
+              --body "$BODY"
+          fi
       - name: Upload gate report on failure
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
