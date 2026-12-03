@@ -46,7 +46,7 @@ Replace `[Component]` with the component's name:
 
 ## Per component
 
-All 70 FKUI components the playground demonstrates, with the
+All 69 FKUI components the playground demonstrates, with the
 views exercising each one:
 
 | Component | Demonstrated in |
@@ -62,7 +62,6 @@ views exercising each one:
 | FClearingnumberTextField | [Formulär](https://pattespatte.github.io/felix-ds/#/formular/fclearingnumbertextfield) |
 | FConfirmModal | [Modaler och dialoger](https://pattespatte.github.io/felix-ds/#/modaler/fconfirmmodal) |
 | FContextMenu | [Modaler och dialoger](https://pattespatte.github.io/felix-ds/#/modaler/fcontextmenu) |
-| FCrudButton | [Knappar och ikoner](https://pattespatte.github.io/felix-ds/#/knappar/fcrudbutton) |
 | FCrudDataset | [Tabeller och data](https://pattespatte.github.io/felix-ds/#/tabeller/fcruddataset) |
 | FCurrencyTextField | [Formulär](https://pattespatte.github.io/felix-ds/#/formular/fcurrencytextfield) |
 | FDataTable | [Tabeller och data](https://pattespatte.github.io/felix-ds/#/tabeller/fdatatable) |

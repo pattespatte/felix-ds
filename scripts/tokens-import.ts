@@ -76,9 +76,12 @@ export function flattenTokenTree(node: unknown, prefix = ""): Map<string, TokenL
 }
 
 /** Löser {alias}-referenser i ett JSON-värde mot samma fils token-träd. */
-export function resolveJsonAliases(value: unknown, tree: JsonNode): unknown {
+export function resolveJsonAliases(value: unknown, tree: JsonNode, seen = new Set<string>()): unknown {
     if (typeof value === "string") {
         return value.replace(ALIAS_PATTERN, (_, path: string) => {
+            if (seen.has(path)) {
+                throw new Error(`alias-loop vid {$${path}}`);
+            }
             let node: unknown = tree;
             for (const part of path.split(".")) {
                 node = (node as JsonNode)[part];
@@ -86,7 +89,11 @@ export function resolveJsonAliases(value: unknown, tree: JsonNode): unknown {
             if (typeof node !== "object" || node === null || !("$value" in node)) {
                 throw new Error(`alias {$${path}} kan inte lösas i token-trädet`);
             }
-            return String((node as TokenLeaf).$value);
+            // Kedjor förekommer (uppströms palettalias i mörkt läge), så
+            // följ referensen tills ett riktigt värde nås.
+            return String(
+                resolveJsonAliases((node as TokenLeaf).$value, tree, new Set([...seen, path])),
+            );
         });
     }
     if (Array.isArray(value)) {

@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { FButton, FCard, FModal } from "@fkui/vue";
+import { FButton, FCard, useModal } from "@fkui/vue";
 import ComponentHeading from "../../components/ComponentHeading.vue";
+import FCardModalContent from "../../components/modals/FCardModalContent.vue";
 
-const modalOpen = ref(false);
+// Modalen öppnas programmatiskt (v7) – varje modal är en egen komponent.
+const { openModal } = useModal();
+
+async function open(): Promise<void> {
+    await openModal(FCardModalContent);
+}
 </script>
 
 <template>
@@ -26,30 +31,11 @@ const modalOpen = ref(false);
                     class="button--margin-bottom-0"
                     size="medium"
                     variant="primary"
-                    @click="modalOpen = true"
+                    @click="open"
                 >
                     Öppna modal
                 </f-button>
             </template>
         </f-card>
-
-        <f-modal :is-open="modalOpen" @close="modalOpen = false">
-            <template #header> Bekräfta </template>
-            <template #content>
-                Detta är en modal som följer det aktiva temat.
-            </template>
-            <template #footer>
-                <div class="button-group">
-                    <f-button
-                        class="button-group__item"
-                        size="medium"
-                        variant="primary"
-                        @click="modalOpen = false"
-                    >
-                        Stäng
-                    </f-button>
-                </div>
-            </template>
-        </f-modal>
     </section>
 </template>

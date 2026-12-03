@@ -44,11 +44,13 @@ const AT_FKUI_FLOOR = process.env.FKUI_FLOOR === "1";
  * tillfällighet: på en trafiktung sajt är drygt 370 kb mindre css per
  * sidvisning en verklig skillnad. Utrymmet räcker för normal temautveckling;
  * ett brott är en signal att väga ändringen mot dess vikt. Uppmätt vid
- * v1.3.0: 5 028 respektive 4 876 byte.
+ * v1.3.0: 5 028 respektive 4 876 byte. FKUI 7:s nya palett (51
+ * `--fkds-palette-color-*`-variabler i stället för Sass-variabler) kostade
+ * drygt 2 400 byte på vardera post: 8 089 respektive 7 866 byte.
  */
 const BYTE_BUDGETS_GZIP: Record<string, number> = {
-    "dist/felix.css": 6_000,
-    "dist/felix-auto.css": 6_000,
+    "dist/felix.css": 8_500,
+    "dist/felix-auto.css": 8_500,
 };
 
 /** Marginal (gzippat) för allt-i-ett-posten utöver delarnas summa. */
@@ -63,12 +65,13 @@ const COMPLETE_GZIP_MARGIN = 512;
  * standardposten: 5 305, 5 004 respektive 28 062 byte. Startpunktens
  * framåtpekande chevron och ett storlekssteg på ikonen (två scope-kopior av
  * en maskregel, 2026-11-13) kostade drygt 125 respektive 175 byte:
- * 5 430, 5 178 respektive 28 252 byte.
+ * 5 430, 5 178 respektive 28 252 byte. FKUI 7:s palettlager lyfte alla tre
+ * till 8 443, 7 701 respektive 30 459 byte.
  */
 const MIN_BYTE_BUDGETS_GZIP: Record<string, number> = {
-    "dist/felix.min.css": 5_500,
-    "dist/felix-auto.min.css": 5_300,
-    "dist/felix-complete.min.css": 30_000,
+    "dist/felix.min.css": 9_000,
+    "dist/felix-auto.min.css": 8_200,
+    "dist/felix-complete.min.css": 31_000,
 };
 
 /** Minifierade syskon till standardposterna, i ENTRIES-ordning. */

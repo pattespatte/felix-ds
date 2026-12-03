@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import {
     FSortFilterDataset,
     FTable,
     defineTableColumns,
-    useDatasetRef,
 } from "@fkui/vue";
 import ComponentHeading from "../../components/ComponentHeading.vue";
 
@@ -21,7 +21,7 @@ const data: FruitRow[] = [
     { namn: "Äpple", ursprung: "Sverige", pris: "22" },
 ];
 
-const rows = useDatasetRef(data);
+const rows = ref(data);
 
 const columns = defineTableColumns<FruitRow>([
     { type: "text", header: "Frukt", key: "namn" },

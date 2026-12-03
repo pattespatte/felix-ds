@@ -65,10 +65,6 @@ export const fkuiComponentLinks = {
         docsPath: "fcontextmenu.html",
         sourcePath: "FContextMenu",
     },
-    FCrudButton: {
-        docsPath: "table-and-list/fcruddataset.html",
-        sourcePath: "FCrudDataset",
-    },
     FCrudDataset: {
         docsPath: "table-and-list/fcruddataset.html",
         sourcePath: "FCrudDataset",

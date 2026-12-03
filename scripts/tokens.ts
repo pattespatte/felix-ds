@@ -17,12 +17,30 @@
  * - värden som inte kan typas får aldrig tyst hoppas över – skriptet felar
  */
 
-import { compileString } from "sass";
+import { compileString, type Importer } from "sass";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+/**
+ * Importer som löser upp det bara paketspecifikatorn `@fkui/theme-default`
+ * till paketets Sass-ingång (uppströms 7 exporterar inga delsökvägar). Samma
+ * importer finns i scripts/build-css.ts – håll de två synkade.
+ */
+function themeDefaultImporter(): Importer {
+    return {
+        findFileUrl(url): URL | null {
+            if (url !== "@fkui/theme-default") {
+                return null;
+            }
+            return new URL(
+                `file://${join(ROOT, "node_modules", "@fkui/theme-default", "src", "_default.scss")}`,
+            );
+        },
+    };
+}
 
 type Mode = "light" | "dark";
 
@@ -111,9 +129,10 @@ export interface TokenLeaf {
 /** Kompilar det sammansatta temat för ett färgläge till CSS. */
 export function compileMode(mode: Mode): string {
     return compileString(
-        `@use "src/theme/default" as felix with ($global: false);\n\n:root {\n    @include felix.${mode};\n}\n`,
+        `@use "src/theme/default" as felix;\n\n:root {\n    @include felix.${mode};\n}\n`,
         {
             loadPaths: [join(ROOT, "node_modules"), ROOT],
+            importers: [themeDefaultImporter()],
         },
     ).css;
 }
@@ -339,16 +358,37 @@ export function collectMode(mode: Mode): Map<string, TokenLeaf> {
         }
         leaves.set(name, classify(name, value));
     }
+    // Alias kan peka på andra alias (uppströms palettkedjor, t.ex. mörkt
+    // läges fokusfärg → neutral-0), så typen hämtas genom att följa kedjan
+    // tills en riktig typad token nås. En cykel är ett fel – den kan aldrig
+    // få en typ.
+    const typeOf = (name: string, seen: Set<string>): string | undefined => {
+        const leaf = leaves.get(name);
+        if (leaf === undefined) {
+            return undefined;
+        }
+        if (leaf.$type !== undefined) {
+            return leaf.$type;
+        }
+        if (typeof leaf.$value !== "string" || !WHOLE_ALIAS_PATTERN.test(leaf.$value)) {
+            return undefined;
+        }
+        if (seen.has(name)) {
+            fail(`alias --${name} ingår i en cykel`);
+        }
+        seen.add(name);
+        return typeOf(leaf.$value.match(WHOLE_ALIAS_PATTERN)![1], seen);
+    };
     for (const [name, leaf] of leaves) {
         if (typeof leaf.$value !== "string" || !WHOLE_ALIAS_PATTERN.test(leaf.$value)) {
             continue;
         }
         const targetName = leaf.$value.match(WHOLE_ALIAS_PATTERN)![1];
-        const target = leaves.get(targetName);
-        if (target === undefined || target.$type === undefined) {
+        const type = typeOf(targetName, new Set([name]));
+        if (type === undefined) {
             fail(`alias --${name} pekar på okänd eller otypad token --${targetName}`);
         }
-        leaf.$type = target.$type;
+        leaf.$type = type;
         const description = DESCRIPTIONS[mode][name];
         if (description !== undefined) {
             leaf.$description = description;

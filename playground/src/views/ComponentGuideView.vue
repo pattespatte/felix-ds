@@ -36,7 +36,7 @@ const groups: GuideGroup[] = [
         title: "Knappar och handlingar",
         entries: [
             { slug: "knappar", id: "fbutton", name: "FButton", text: "starta en handling – primär, sekundär eller destruktiv knapp" },
-            { slug: "knappar", id: "fcrudbutton", name: "FCrudButton", text: "redigera, spara eller ta bort i en redigerbar yta" },
+            { slug: "knappar", id: "fcrudactions", name: "FCrudDataset", text: "redigera, spara eller ta bort i en redigerbar yta" },
             { slug: "knappar", id: "ficon", name: "FIcon", text: "visa en ikon med fördefinierad teckning" },
             { slug: "knappar", id: "flogo", name: "FLogo", text: "visa en logotyp, till exempel i en sidhuvudslänk" },
         ],

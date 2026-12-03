@@ -46,7 +46,7 @@ Byt `[Komponent]` mot komponentens namn:
 
 ## Per komponent
 
-Alla 70 FKUI-komponenter som playgrounden demonstrerar, med
+Alla 69 FKUI-komponenter som playgrounden demonstrerar, med
 vyerna som visar var och en:
 
 | Komponent | Visas i |
@@ -62,7 +62,6 @@ vyerna som visar var och en:
 | FClearingnumberTextField | [Formulär](https://pattespatte.github.io/felix-ds/#/formular/fclearingnumbertextfield) |
 | FConfirmModal | [Modaler och dialoger](https://pattespatte.github.io/felix-ds/#/modaler/fconfirmmodal) |
 | FContextMenu | [Modaler och dialoger](https://pattespatte.github.io/felix-ds/#/modaler/fcontextmenu) |
-| FCrudButton | [Knappar och ikoner](https://pattespatte.github.io/felix-ds/#/knappar/fcrudbutton) |
 | FCrudDataset | [Tabeller och data](https://pattespatte.github.io/felix-ds/#/tabeller/fcruddataset) |
 | FCurrencyTextField | [Formulär](https://pattespatte.github.io/felix-ds/#/formular/fcurrencytextfield) |
 | FDataTable | [Tabeller och data](https://pattespatte.github.io/felix-ds/#/tabeller/fdatatable) |

@@ -1,9 +1,10 @@
 // felix theme entry.
 //
 // Composes the upstream default theme (light and dark) with the felix
-// profile's light and dark overrides. Set `$global: false` before including
-// to emit variables into a custom scope instead of `:root` (see the
-// playground theme toggle for an example).
+// profile's light and dark overrides. Upstream 7 loads its theme only into
+// the scope a mixin is included in – it no longer emits anything on `:root`
+// by itself – so every mixin here is scope-safe and the caller decides where
+// the variables land (see the playground theme toggle for an example).
 //
 // Mixins:
 //   base      – upstream default light theme only
@@ -13,14 +14,10 @@
 //   auto      – both composed themes behind prefers-color-scheme media
 //               queries (color-scheme: light dark)
 
-@use "@fkui/theme-default/src/default" as themeDefault with (
-    $global: false
-);
+@use "@fkui/theme-default" as themeDefault;
 
 @use "light/theme" as light;
 @use "dark/theme" as dark;
-
-$global: true !default;
 
 /// Upstream default light theme only – lets consumers emit the base theme
 /// into a global `:root` while keeping the felix overrides scoped. The
@@ -70,9 +67,10 @@ $global: true !default;
     }
 }
 
-@if $global {
-    :root {
-        @include themeDefault.light;
-        @include light.theme;
-    }
+// Global entry: the composed light theme on `:root`, matching the
+// prebuilt `dist/felix.css` scope ladder. Callers that want another scope
+// use the mixins above instead.
+:root {
+    @include themeDefault.light;
+    @include light.theme;
 }

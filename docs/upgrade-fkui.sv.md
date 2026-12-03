@@ -43,7 +43,7 @@ bun fkui upgrade -n                 # torrkörning: planen och länken till rele
 bun fkui upgrade                    # sex exakta versioner i package.json + bun install
 bun run build:theme                 # dist måste vara färskt före paritetstesterna
 bun run tokens:build                # behövs när uppströms tokens ändrats – testerna säger till
-bun test                            # 67 tester, bland annat css-paritet mot dist
+bun test                            # 73 tester, bland annat css-paritet mot dist
 bun run build && bunx vue-tsc --noEmit
 lsof -nP -iTCP:5273 -sTCP:LISTEN    # glömd dev-server? i så fall: döda den först
 bun run test:visual                 # ~50 s: 45 skärmdumpsjämförelser, a11y-speccen ingår

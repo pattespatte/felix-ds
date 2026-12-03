@@ -43,7 +43,7 @@ bun fkui upgrade -n                 # dry run: the plan and the link to the rele
 bun fkui upgrade                    # six exact versions into package.json + bun install
 bun run build:theme                 # dist must be fresh before the parity tests
 bun run tokens:build                # needed when upstream tokens changed – the tests say so
-bun test                            # 67 tests, including css parity against dist
+bun test                            # 73 tests, including css parity against dist
 bun run build && bunx vue-tsc --noEmit
 lsof -nP -iTCP:5273 -sTCP:LISTEN    # leftover dev server? if so: kill it first
 bun run test:visual                 # ~50 s: 45 screenshot comparisons, the a11y spec included

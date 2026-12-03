@@ -1,12 +1,17 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import {
     FCrudDataset,
     FTable,
     FTextField,
     defineTableColumns,
-    useDatasetRef,
+    useModal,
+    type FCrudDatasetCommitCreate,
+    type FCrudDatasetCommitDelete,
+    type FCrudDatasetCommitUpdate,
 } from "@fkui/vue";
 import ComponentHeading from "../../components/ComponentHeading.vue";
+import GearRowModal from "../../components/modals/GearRowModal.vue";
 
 interface GearRow {
     namn: string;
@@ -14,51 +19,61 @@ interface GearRow {
     antal: string;
 }
 
-type CrudAction = (item: GearRow) => void;
+const rows = ref<GearRow[]>([
+    { namn: "Laptop", kategori: "Datorer", antal: "12" },
+    { namn: "Skärm 27 tum", kategori: "Skärmar", antal: "8" },
+    { namn: "Konferensmikrofon", kategori: "Ljud", antal: "3" },
+    { namn: "Dokumentskanner", kategori: "Kontor", antal: "2" },
+]);
 
-let updateItemCallback!: CrudAction;
-let deleteItemCallback!: CrudAction;
+// v7: FCrudDataset öppnar inga modaler själv – appen gör det via useModal()
+// och ropar commit() när åtgärden ska genomföras.
+const { formModal, confirmModal } = useModal();
 
-function getColumns(updateItem: CrudAction, deleteItem: CrudAction) {
-    updateItemCallback = updateItem;
-    deleteItemCallback = deleteItem;
-    return columns;
+async function onCreate(commit: FCrudDatasetCommitCreate<GearRow>): Promise<void> {
+    try {
+        const row = await formModal<GearRow>(GearRowModal, {
+            props: { value: { namn: "", kategori: "", antal: "0" } },
+        });
+        commit(row);
+    } catch {
+        /* användaren avbröt */
+    }
+}
+
+async function onUpdate(
+    row: GearRow,
+    commit: FCrudDatasetCommitUpdate<GearRow>,
+): Promise<void> {
+    try {
+        const modified = await formModal<GearRow>(GearRowModal, {
+            props: { value: row },
+        });
+        commit(modified);
+    } catch {
+        /* användaren avbröt */
+    }
+}
+
+async function onDelete(
+    row: GearRow,
+    commit: FCrudDatasetCommitDelete,
+): Promise<void> {
+    const confirmed = await confirmModal({
+        heading: "Ta bort utrustning?",
+        content: `Vill du verkligen ta bort ”${row.namn}”?`,
+        confirm: "Ja, ta bort",
+        dismiss: "Avbryt",
+    });
+    if (confirmed) {
+        commit();
+    }
 }
 
 const columns = defineTableColumns<GearRow>([
     { type: "text", header: "Utrustning", key: "namn" },
     { type: "text", header: "Kategori", key: "kategori" },
     { type: "text:number", header: "Antal", key: "antal", decimals: 0 },
-    {
-        type: "menu",
-        header: "Åtgärder",
-        text(row) {
-            return `Visa åtgärder för ${row.namn}`;
-        },
-        actions: [
-            {
-                label: "Ändra",
-                icon: "pen",
-                onClick(row) {
-                    updateItemCallback(row);
-                },
-            },
-            {
-                label: "Ta bort",
-                icon: "trashcan",
-                onClick(row) {
-                    deleteItemCallback(row);
-                },
-            },
-        ],
-    },
-]);
-
-const rows = useDatasetRef<GearRow>([
-    { namn: "Laptop", kategori: "Datorer", antal: "12" },
-    { namn: "Skärm 27 tum", kategori: "Skärmar", antal: "8" },
-    { namn: "Konferensmikrofon", kategori: "Ljud", antal: "3" },
-    { namn: "Dokumentskanner", kategori: "Kontor", antal: "2" },
 ]);
 </script>
 
@@ -72,20 +87,13 @@ const rows = useDatasetRef<GearRow>([
         </p>
         <f-crud-dataset
             v-model="rows"
-            modify-modal-header="Ändra utrustning"
-            delete-modal-header="Ta bort utrustning?"
+            :on-create="onCreate"
+            :on-update="onUpdate"
+            :on-delete="onDelete"
         >
-            <template #default="{ updateItem, deleteItem }">
-                <f-table :rows :columns="getColumns(updateItem, deleteItem)">
-                    <template #caption> Utrustning i lager </template>
-                </f-table>
-            </template>
-            <template #modify="{ item }">
-                <f-text-field v-model="item.namn"> Utrustning </f-text-field>
-            </template>
-            <template #delete="{ item }">
-                <p>Vill du verkligen ta bort ”{{ item.namn }}”?</p>
-            </template>
+            <f-table :rows :columns>
+                <template #caption> Utrustning i lager </template>
+            </f-table>
         </f-crud-dataset>
     </section>
 </template>

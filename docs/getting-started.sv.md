@@ -12,7 +12,7 @@ Alternativens steg i detalj: versionsvalet av FKUI-paketen, importposterna och S
 
 Temat bygger på FKUI. Du väljer själv versionerna av FKUI-paketen och låser dem exakt i `package.json`. Bun och npm löser annars in peer-beroendet `@fkui/theme-default` automatiskt, mot senaste versionen i intervallet:
 
-- Installera `@fkui/theme-default` med en version inom det stödda intervallet `>=6.57.0 <7.0.0`.
+- Installera `@fkui/theme-default` med en version inom det stödda intervallet `>=7.0.0 <8.0.0`.
 - Installera de andra FKUI-paketen du använder, till exempel `@fkui/design` och `@fkui/vue`, i samma version.
 
 ```bash
@@ -141,7 +141,7 @@ Namngivning, aliaser, undantag och konsumtionsvägar finns i guiden [Design toke
 
 ## Kompatibilitet
 
-Temat har ett enda peer-beroende: `@fkui/theme-default` i intervallet `>=6.57.0 <7.0.0`. Intervallet gäller temalagret. Vi testar och stöder Sass-tokenytan i `@fkui/theme-default`, alltså de variabler som temats startfil laddar konfigurerat (`@use` i `src/theme/_default.scss`). Vi testar och stöder inte FKUI-komponenternas interna delar.
+Temat har ett enda peer-beroende: `@fkui/theme-default` i intervallet `>=7.0.0 <8.0.0`. Intervallet gäller temalagret. Vi testar och stöder Sass-tokenytan i `@fkui/theme-default`, alltså de variabler som temats startfil laddar konfigurerat (`@use` i `src/theme/_default.scss`). Vi testar och stöder inte FKUI-komponenternas interna delar.
 
 Övriga `@fkui/*`-paket (`@fkui/vue`, `@fkui/design` med flera) ingår inte i kontraktet. Du låser dem själv.
 

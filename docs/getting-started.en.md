@@ -12,7 +12,7 @@ The steps of the options in detail: the FKUI version choice, the import entries 
 
 The theme builds on FKUI. You choose the versions of the FKUI packages yourself and pin them exactly in `package.json`. Otherwise Bun and npm resolve the `@fkui/theme-default` peer dependency automatically, at the latest version inside the range:
 
-- Install `@fkui/theme-default` at a version inside the supported range `>=6.57.0 <7.0.0`.
+- Install `@fkui/theme-default` at a version inside the supported range `>=7.0.0 <8.0.0`.
 - Install the other FKUI packages you use, for example `@fkui/design` and `@fkui/vue`, at the same version.
 
 ```bash
@@ -141,7 +141,7 @@ Naming, aliases, exclusions and consumption paths are covered in the [Design tok
 
 ## Compatibility
 
-The theme has one peer dependency: `@fkui/theme-default` in the range `>=6.57.0 <7.0.0`. The range applies to the theme layer. We test and support the Sass token surface of `@fkui/theme-default`, meaning the variables that the theme entry loads configured (`@use` in `src/theme/_default.scss`). We do not test or support the internals of FKUI components.
+The theme has one peer dependency: `@fkui/theme-default` in the range `>=7.0.0 <8.0.0`. The range applies to the theme layer. We test and support the Sass token surface of `@fkui/theme-default`, meaning the variables that the theme entry loads configured (`@use` in `src/theme/_default.scss`). We do not test or support the internals of FKUI components.
 
 The other `@fkui/*` packages (`@fkui/vue`, `@fkui/design` and the rest) are not part of the contract. You pin them yourself.
 

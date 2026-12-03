@@ -7,9 +7,7 @@
 // scripts/build-css.ts.
 
 @use "../fonts/fonts";
-@use "../theme/default" as felix with (
-    $global: false
-);
+@use "../theme/default" as felix;
 
 :root {
     @include felix.auto;

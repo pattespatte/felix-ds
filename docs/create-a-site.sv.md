@@ -18,7 +18,7 @@ Skapa ett Vue 3-projekt och lägg till beroendena nedan. Exemplen i guiden anvä
 
 ```bash
 bun add vue vue-router@^4
-bun add @fkui/vue@6.60.0 @fkui/design@6.60.0 @fkui/theme-default@6.60.0 @fkui/date@6.60.0 @fkui/logic@6.60.0 @fkui/icon-lib-default@6.60.0
+bun add @fkui/vue@7.0.0 @fkui/design@7.0.0 @fkui/theme-default@7.0.0 @fkui/date@7.0.0 @fkui/logic@7.0.0 @fkui/icon-lib-default@7.0.0
 bun add -d vite @vitejs/plugin-vue typescript vue-tsc @types/node
 ```
 
@@ -45,7 +45,7 @@ bun add felix-ds@github:pattespatte/felix-ds#<commit>
 
 Fyra saker är värda att känna till:
 
-- **FKUI-paketen låses exakt.** Alla sex `@fkui/*`-paket låses till samma exakta version, i takt med hur uppströms publicerar dem. felix-ds stödjer `@fkui/theme-default` inom intervallet `>=6.57.0 <7.0.0` (se [avsnittet om kompatibilitet](getting-started.sv.md#kompatibilitet)) – lås senaste versionen inom intervallet.
+- **FKUI-paketen låses exakt.** Alla sex `@fkui/*`-paket låses till samma exakta version, i takt med hur uppströms publicerar dem. felix-ds stödjer `@fkui/theme-default` inom intervallet `>=7.0.0 <8.0.0` (se [avsnittet om kompatibilitet](getting-started.sv.md#kompatibilitet)) – lås senaste versionen inom intervallet.
 - **Modulspecificeraren följer paketnamnet.** Väg A ger `@pattespatte/felix-ds/src/...` i `@use` och importvägar, väg B ger `felix-ds/src/...`. I övrigt är guiden identisk mellan vägarna.
 - **Peka på en specifik commit, inte en gren** (väg B), så att bygget blir identiskt lokalt och i CI.
 - **Både förbyggd CSS och SCSS följer med.** `dist/felix.css` och `dist/felix-auto.css` är färdigkompilerade och kräver ingen Sass. SCSS-källorna under `src/` behövs bara för att avgränsa temat till en egen selektor (se nästa avsnitt).

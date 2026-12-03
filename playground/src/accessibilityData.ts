@@ -32,7 +32,6 @@ export const componentAccessibility: Record<FkuiComponentName, ComponentAccessib
     FClearingnumberTextField: { views: ["formular/fclearingnumbertextfield"] },
     FConfirmModal: { views: ["modaler/fconfirmmodal"] },
     FContextMenu: { views: ["modaler/fcontextmenu"] },
-    FCrudButton: { views: ["knappar/fcrudbutton"] },
     FCrudDataset: { views: ["tabeller/fcruddataset"] },
     FCurrencyTextField: { views: ["formular/fcurrencytextfield"] },
     FDataTable: { views: ["tabeller/fdatatable"] },

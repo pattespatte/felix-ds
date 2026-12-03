@@ -24,7 +24,7 @@ const kontaktuppgifter = ref({} as GroupValidityEvent);
             aggregerar delgruppens giltighet – groupens status visas under
             formuläret.
         </p>
-        <f-validation-form>
+        <f-validation-form use-error-list>
             <template #error-message> Fel i följande fält: </template>
 
             <f-text-field id="fvalideringsform-namn" v-model="namn" v-validation.required :maxlength="100">

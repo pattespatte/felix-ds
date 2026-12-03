@@ -49,7 +49,6 @@ export const componentStatuses: Record<FkuiComponentName, ComponentStatus> = {
     FClearingnumberTextField: PRODUCTION_READY,
     FConfirmModal: PRODUCTION_READY,
     FContextMenu: PRODUCTION_READY,
-    FCrudButton: DEPRECATED,
     FCrudDataset: PRODUCTION_READY,
     FCurrencyTextField: PRODUCTION_READY,
     FDataTable: DEPRECATED,

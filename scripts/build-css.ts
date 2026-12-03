@@ -38,7 +38,7 @@
  *   i stället för att skeppas
  */
 
-import { compile, compileString } from "sass";
+import { compile, compileString, type Importer } from "sass";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,10 +69,35 @@ export function minifiedOutput(output: string): string {
     return output.replace(/\.css$/, ".min.css");
 }
 
+/**
+ * Importer som löser upp det bara paketspecifikatorn `@fkui/theme-default`
+ * till paketets Sass-ingång. Uppströms 7 exporterar inga delsökvägar
+ * (`"./src/*"` är borta ur `exports`), så den djupa formen går inte att
+ * resolva – men Vite/Sass-hanteraren löser bara den bara formen, som är den
+ * enda som funkar i båda verktygskedjorna. `node_modules` är redan en
+ * load path, så importeraren behöver bara översätta det bara namnet.
+ */
+const BARE_THEME_DEFAULT = "@fkui/theme-default";
+
+/** Sass-importer som hanterar det bara temat-paketspecifikatorn. */
+export function themeDefaultImporter(): Importer {
+    return {
+        findFileUrl(url): URL | null {
+            if (url !== BARE_THEME_DEFAULT) {
+                return null;
+            }
+            return new URL(
+                `file://${join(ROOT, "node_modules", BARE_THEME_DEFAULT, "src", "_default.scss")}`,
+            );
+        },
+    };
+}
+
 /** Kompilerar en post och skriver om teckensnitts-url:erna till src/fonts. */
 export function compileEntry(source: string): string {
     const css = compile(join(ROOT, source), {
         loadPaths: [join(ROOT, "node_modules")],
+        importers: [themeDefaultImporter()],
     }).css;
     return css.split(FONT_URL_FROM).join(FONT_URL_TO);
 }

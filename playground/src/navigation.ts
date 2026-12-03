@@ -65,7 +65,7 @@ export const views: NavView[] = [
         title: "Knappar och ikoner",
         anchors: [
             { id: "fbutton", title: "Knappar" },
-            { id: "fcrudbutton", title: "CRUD-knappar" },
+            { id: "fcrudactions", title: "CRUD-knappar" },
             { id: "ficon", title: "Ikoner" },
             { id: "flogo", title: "Logotyp" },
         ],

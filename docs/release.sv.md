@@ -143,7 +143,7 @@ Paketet publiceras på GitHub Packages under kontot `pattespatte` med begränsad
    bun add @pattespatte/felix-ds
    ```
 
-Konsumenterna låser själva sina `@fkui/*`-versioner. felix-ds deklarerar `@fkui/theme-default` (stött intervall `>=6.57.0 <7.0.0`) som enda peer-beroende och laddar modulen själv – konsumentens egen Sass ska aldrig läsa in paketet via konfigurerad `@use`, eftersom de två konfigurerade laddningarna då krockar. Se [avsnittet om kompatibilitet](getting-started.sv.md#kompatibilitet).
+Konsumenterna låser själva sina `@fkui/*`-versioner. felix-ds deklarerar `@fkui/theme-default` (stött intervall `>=7.0.0 <8.0.0`) som enda peer-beroende och laddar modulen själv – konsumentens egen Sass ska aldrig läsa in paketet via konfigurerad `@use`, eftersom de två konfigurerade laddningarna då krockar. Se [avsnittet om kompatibilitet](getting-started.sv.md#kompatibilitet).
 
 ## 6. Mall för uppgraderingsnoteringar
 

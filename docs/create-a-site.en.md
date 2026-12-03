@@ -18,7 +18,7 @@ Create a Vue 3 project – the examples in this guide use Vite with the vue-ts t
 
 ```bash
 bun add vue vue-router@^4
-bun add @fkui/vue@6.60.0 @fkui/design@6.60.0 @fkui/theme-default@6.60.0 @fkui/date@6.60.0 @fkui/logic@6.60.0 @fkui/icon-lib-default@6.60.0
+bun add @fkui/vue@7.0.0 @fkui/design@7.0.0 @fkui/theme-default@7.0.0 @fkui/date@7.0.0 @fkui/logic@7.0.0 @fkui/icon-lib-default@7.0.0
 bun add -d vite @vitejs/plugin-vue typescript vue-tsc @types/node
 ```
 
@@ -45,7 +45,7 @@ bun add felix-ds@github:pattespatte/felix-ds#<commit>
 
 Four things are worth knowing:
 
-- **FKUI packages are pinned exactly.** All six `@fkui/*` packages pin to the same exact version, in lockstep with how upstream publishes them. felix-ds supports `@fkui/theme-default` within the range `>=6.57.0 <7.0.0` (see [the compatibility section](getting-started.en.md#compatibility)) – pin the latest version inside the range.
+- **FKUI packages are pinned exactly.** All six `@fkui/*` packages pin to the same exact version, in lockstep with how upstream publishes them. felix-ds supports `@fkui/theme-default` within the range `>=7.0.0 <8.0.0` (see [the compatibility section](getting-started.en.md#compatibility)) – pin the latest version inside the range.
 - **The module specifier follows the package name.** Path A yields `@pattespatte/felix-ds/src/...` in `@use` and import paths, path B yields `felix-ds/src/...`. Everything else in this guide is identical between the paths.
 - **Point at a specific commit, not a branch** (path B), so the build is identical locally and in CI.
 - **Both prebuilt CSS and SCSS ship.** `dist/felix.css` and `dist/felix-auto.css` are precompiled and require no Sass. The SCSS sources under `src/` are only needed to scope the theme to your own selector (see the next section).

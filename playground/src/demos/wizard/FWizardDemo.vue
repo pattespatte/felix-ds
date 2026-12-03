@@ -39,7 +39,7 @@ function onCompleted(): void {
             v-else
             v-model="current"
             header-tag="h2"
-            disable-initial-focus
+            focus-initial-step
             @completed="onCompleted"
         >
             <f-wizard-step key="kontakt" title="Kontaktuppgifter">

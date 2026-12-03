@@ -92,22 +92,6 @@
         }
       },
       "discrete": {
-        "black": {
-          "padding": {
-            "bottom": {
-              "$value": "initial"
-            },
-            "left": {
-              "$value": "initial"
-            },
-            "right": {
-              "$value": "initial"
-            },
-            "top": {
-              "$value": "initial"
-            }
-          }
-        },
         "padding": {
           "bottom": {
             "$value": "initial"
@@ -834,13 +818,13 @@
         "background": {
           "primary": {
             "$type": "color",
-            "$value": "#116a3e"
+            "$value": "{fkds.palette.color.green.700}"
           }
         },
         "text": {
           "primary": {
             "$type": "color",
-            "$value": "#ffffff"
+            "$value": "{fkds.palette.color.neutral.0}"
           }
         }
       },
@@ -954,6 +938,14 @@
           "$type": "color",
           "$value": "#ffffff"
         },
+        "on": {
+          "dark": {
+            "primary": {
+              "$type": "color",
+              "$value": "{fkds.palette.color.neutral.100}"
+            }
+          }
+        },
         "primary": {
           "$type": "color",
           "$value": "#242946"
@@ -976,6 +968,224 @@
             "$description": "Inre fokusringens färg – vit, enligt profilens tvåringsindikator (se f.focus.box.shadow).",
             "$type": "color",
             "$value": "#ffffff"
+          }
+        }
+      }
+    },
+    "palette": {
+      "color": {
+        "blue": {
+          "50": {
+            "$type": "color",
+            "$value": "#f3f7fc"
+          },
+          "100": {
+            "$type": "color",
+            "$value": "#dee9f7"
+          },
+          "200": {
+            "$type": "color",
+            "$value": "#a2bfe3"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#76a6e0"
+          },
+          "400": {
+            "$type": "color",
+            "$value": "#5d94e2"
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#3472d5"
+          },
+          "600": {
+            "$type": "color",
+            "$value": "#2358af"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#1b478d"
+          },
+          "800": {
+            "$type": "color",
+            "$value": "#162f5d"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#0e1623"
+          }
+        },
+        "green": {
+          "50": {
+            "$type": "color",
+            "$value": "#f5faf7"
+          },
+          "100": {
+            "$type": "color",
+            "$value": "#d9ede3"
+          },
+          "200": {
+            "$type": "color",
+            "$value": "#aad8c0"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#77bb98"
+          },
+          "400": {
+            "$type": "color",
+            "$value": "#41aa75"
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#248f59"
+          },
+          "600": {
+            "$type": "color",
+            "$value": "#1b7e4d"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#116a3e"
+          },
+          "800": {
+            "$type": "color",
+            "$value": "#14432a"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#0f1f19"
+          }
+        },
+        "neutral": {
+          "0": {
+            "$type": "color",
+            "$value": "#ffffff"
+          },
+          "50": {
+            "$type": "color",
+            "$value": "#f9f9fa"
+          },
+          "100": {
+            "$type": "color",
+            "$value": "#ecedef"
+          },
+          "200": {
+            "$type": "color",
+            "$value": "#d6d8dc"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#afb3bb"
+          },
+          "400": {
+            "$type": "color",
+            "$value": "#8e949f"
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#777f8d"
+          },
+          "600": {
+            "$type": "color",
+            "$value": "#606876"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#323842"
+          },
+          "800": {
+            "$type": "color",
+            "$value": "#24282f"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#1b1e23"
+          }
+        },
+        "red": {
+          "50": {
+            "$type": "color",
+            "$value": "#fdf3f3"
+          },
+          "100": {
+            "$type": "color",
+            "$value": "#f9dcdc"
+          },
+          "200": {
+            "$type": "color",
+            "$value": "#f4afb2"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#ef8a8e"
+          },
+          "400": {
+            "$type": "color",
+            "$value": "#e85b60"
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#df3035"
+          },
+          "600": {
+            "$type": "color",
+            "$value": "#bf272b"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#9f2024"
+          },
+          "800": {
+            "$type": "color",
+            "$value": "#5e1b1b"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#211011"
+          }
+        },
+        "yellow": {
+          "50": {
+            "$type": "color",
+            "$value": "#fffbf0"
+          },
+          "100": {
+            "$type": "color",
+            "$value": "#fef4cd"
+          },
+          "200": {
+            "$type": "color",
+            "$value": "#f9e49f"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#f6db80"
+          },
+          "400": {
+            "$type": "color",
+            "$value": "#f2cc4d"
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#f1b604"
+          },
+          "600": {
+            "$type": "color",
+            "$value": "#d6a103"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#b18502"
+          },
+          "800": {
+            "$type": "color",
+            "$value": "#625019"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#201d10"
           }
         }
       }

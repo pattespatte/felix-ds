@@ -52,7 +52,7 @@ const statusText = computed(() => {
             Ärende samt åtgärdsknappar (FTableButton) i en smal
             åtgärdskolumn.
         </p>
-        <f-sort-filter-dataset :data="rows" :sortable-attributes>
+        <f-sort-filter-dataset :data="rows" :sortable-attributes show-sort>
             <template #default="{ sortFilterResult }">
                 <f-interactive-table
                     v-model="valda"

@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { FButton, FModal } from "@fkui/vue";
+import { FButton, useModal } from "@fkui/vue";
 import ComponentHeading from "../../components/ComponentHeading.vue";
+import FModalContent from "../../components/modals/FModalContent.vue";
 
-const isOpen = ref(false);
+// Modalen öppnas programmatiskt (v7) – varje modal är en egen komponent.
+const { openModal } = useModal();
+
+async function open(): Promise<void> {
+    await openModal(FModalContent);
+}
 </script>
 
 <template>
@@ -13,27 +18,8 @@ const isOpen = ref(false);
             Modal dialog som öppnas från en knapp. Backdrop, z-index och
             fokusHantering styrs av temats tokens.
         </p>
-        <f-button size="medium" variant="primary" @click="isOpen = true">
+        <f-button size="medium" variant="primary" @click="open">
             Öppna modal
         </f-button>
-
-        <f-modal :is-open="isOpen" @close="isOpen = false">
-            <template #header> Bekräfta </template>
-            <template #content>
-                Detta är en modal som följer det aktiva temat.
-            </template>
-            <template #footer>
-                <div class="button-group">
-                    <f-button
-                        class="button-group__item"
-                        size="medium"
-                        variant="primary"
-                        @click="isOpen = false"
-                    >
-                        Stäng
-                    </f-button>
-                </div>
-            </template>
-        </f-modal>
     </section>
 </template>

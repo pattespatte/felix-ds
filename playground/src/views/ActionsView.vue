@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import FButtonDemo from "../demos/actions/FButtonDemo.vue";
-import FCrudButtonDemo from "../demos/actions/FCrudButtonDemo.vue";
+import FCrudActionsDemo from "../demos/actions/FCrudActionsDemo.vue";
 import FIconDemo from "../demos/actions/FIconDemo.vue";
 import FLogoDemo from "../demos/actions/FLogoDemo.vue";
 </script>
@@ -16,7 +16,7 @@ import FLogoDemo from "../demos/actions/FLogoDemo.vue";
         </p>
 
         <f-button-demo />
-        <f-crud-button-demo />
+        <f-crud-actions-demo />
         <f-icon-demo />
         <f-logo-demo />
     </div>

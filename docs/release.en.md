@@ -143,7 +143,7 @@ The package is published to GitHub Packages under the `pattespatte` account with
    bun add @pattespatte/felix-ds
    ```
 
-Consumers pin their own `@fkui/*` versions; felix-ds declares `@fkui/theme-default` (supported range `>=6.57.0 <7.0.0`) as its only peer dependency and loads that module itself – a consumer's own Sass must never `@use` it with configuration, or the two configured loads collide. See [the compatibility section](getting-started.en.md#compatibility).
+Consumers pin their own `@fkui/*` versions; felix-ds declares `@fkui/theme-default` (supported range `>=7.0.0 <8.0.0`) as its only peer dependency and loads that module itself – a consumer's own Sass must never `@use` it with configuration, or the two configured loads collide. See [the compatibility section](getting-started.en.md#compatibility).
 
 ## 6. Upgrade-notes template
 

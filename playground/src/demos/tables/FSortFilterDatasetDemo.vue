@@ -53,7 +53,7 @@ const sortableAttributes = { namn: "Frukt", ursprung: "Ursprung" };
             listan kan sorteras på Frukt eller Ursprung. Komponenten ger även
             tabellkomponenterna (t.ex. FTable) deras sorteringsstyrning.
         </p>
-        <f-sort-filter-dataset :data="fruits" :sortable-attributes>
+        <f-sort-filter-dataset :data="fruits" :sortable-attributes show-sort show-filter>
             <template #header="{ slotClass }">
                 <h3 :class="slotClass">Frukter från olika länder</h3>
             </template>
