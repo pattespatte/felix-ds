@@ -128,7 +128,7 @@ p a {
     margin: 0 0 1rem;
     padding: 0.75rem 1rem;
     overflow-x: auto;
-    background: var(--fkds-color-background-tertiary, #f6f3ef);
+  background-color: var(--fkds-color-background-secondary);
     border: 1px solid var(--fkds-color-border-weak, #d7d9e0);
     border-radius: var(--f-border-radius-medium, 8px);
 
