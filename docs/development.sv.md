@@ -87,7 +87,7 @@ Repot låser alla `@fkui/*`-paket till exakta versioner och uppgraderar dem i ta
 | --- | --- |
 | `bun fkui version` | Visa specificerad, installerad och senaste version per paket |
 | `bun fkui upgrade -n` | Torrkörning: visa planen (nuvarande → mål, steg, utgivningsdatum) utan att ändra något |
-| `bun fkui upgrade` | Skriv nya exakta versioner i `package.json` och kör `bun install` |
+| `bun fkui upgrade` | Skriv nya exakta versioner i `package.json` och kör `bun install` (endast när någon version faktiskt ändras; redan aktuella paket lämnas orörda) |
 | `bun fkui upgrade 6.58.0` | Som ovan, men till en vald version i stället för den senaste |
 | `bun fkui components` | Lista de komponenter som `@fkui/vue` exporterar, en per rad |
 | `bun fkui components:status` | Som ovan, men med status per rad: Produktionsklar (grönt) eller Deprekerad (rött) |

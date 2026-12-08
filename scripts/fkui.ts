@@ -4,7 +4,7 @@
  * Användning:
  *   bun run fkui version               visa specifierad, installerad och senaste version
  *   bun run fkui upgrade -n            torrkörning: visa uppgraderingsplanen, ändra inget
- *   bun run fkui upgrade               uppgradera till senaste version och kör bun install
+ *   bun run fkui upgrade               uppgradera till senaste version (kör bun install när pinnen flyttas)
  *   bun run fkui upgrade 6.58.0        som ovan, men till en vald version
  *   bun run fkui components            lista installerade @fkui/vue-komponenter, en per rad
  *   bun run fkui components:status     som ovan, men med status per rad (Produktionsklar eller Deprekerad)

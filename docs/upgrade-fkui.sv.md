@@ -40,7 +40,7 @@ Alla kommandon körs från repo-roten.
 ```bash
 git pull --ff-only                  # fredagsronden kan ha pushat baslinjer
 bun fkui upgrade -n                 # torrkörning: planen och länken till release notes
-bun fkui upgrade                    # sex exakta versioner i package.json + bun install
+bun fkui upgrade                    # sex exakta versioner i package.json + bun install (no-op om alla redan står på målet)
 bun run build:theme                 # dist måste vara färskt före paritetstesterna
 bun run tokens:build                # behövs när uppströms tokens ändrats – testerna säger till
 bun test                            # 73 tester, bland annat css-paritet mot dist

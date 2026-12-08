@@ -40,7 +40,7 @@ All commands run from the repo root.
 ```bash
 git pull --ff-only                  # the Friday round may have pushed baselines
 bun fkui upgrade -n                 # dry run: the plan and the link to the release notes
-bun fkui upgrade                    # six exact versions into package.json + bun install
+bun fkui upgrade                    # six exact versions into package.json + bun install (no-op if all are already at the target)
 bun run build:theme                 # dist must be fresh before the parity tests
 bun run tokens:build                # needed when upstream tokens changed – the tests say so
 bun test                            # 73 tests, including css parity against dist

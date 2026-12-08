@@ -87,7 +87,7 @@ The repo pins all `@fkui/*` packages to exact versions and upgrades them in lock
 | --- | --- |
 | `bun fkui version` | Show the specified, installed and latest version per package |
 | `bun fkui upgrade -n` | Dry run: show the plan (current → target, step, release date) without changing anything |
-| `bun fkui upgrade` | Write the new exact versions to `package.json` and run `bun install` |
+| `bun fkui upgrade` | Write the new exact versions to `package.json` and run `bun install` (only when a version actually changes; packages already current are left alone) |
 | `bun fkui upgrade 6.58.0` | Same, but to a chosen version instead of the latest |
 | `bun fkui components` | List the components exported by `@fkui/vue`, one per line |
 | `bun fkui components:status` | Same, but with a status per line: Produktionsklar (green) or Deprekerad (red) |
