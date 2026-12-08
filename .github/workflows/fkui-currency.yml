@@ -180,8 +180,16 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       # The fkui helper writes exact specifiers in lockstep (all six
       # @fkui/* packages) and runs bun install. 7.0.0 is the peer range's
-      # lower bound and exists for all six packages upstream.
+      # lower bound and exists for all six packages upstream. One caveat:
+      # when every pin already equals the target, the helper stops at
+      # "Inget att göra" without installing – and that is the norm right
+      # after a major bump, while main pins exactly the floor (7.0.0 since
+      # the v7 bump; run 47902940755 failed `bun test` on the empty
+      # node_modules this produced). The explicit install below keeps the
+      # leg independent of the helper's control flow; on weeks where the
+      # helper did install, it is a fast no-op.
       - run: bun run fkui upgrade 7.0.0
+      - run: bun install
       - run: FKUI_FLOOR=1 bun test
       - run: bun run build
       - run: bunx vue-tsc --noEmit
