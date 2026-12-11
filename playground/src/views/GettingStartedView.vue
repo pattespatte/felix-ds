@@ -134,9 +134,10 @@ p a {
 
     // tabindex="0" keeps the horizontally scrollable block keyboard
     // accessible (scrollable-region-focusable); the ring keeps that focus
-    // visible.
+    // visible. The outline is transparent, like upstream's focus pattern:
+    // forced-colors modes drop the box-shadow ring and paint it instead.
     &:focus-visible {
-        outline: none;
+        outline: 3px solid transparent;
         box-shadow: var(--f-focus-box-shadow);
     }
 

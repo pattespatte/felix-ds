@@ -305,6 +305,16 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
 
 .layout-navigation__navigation__border {
     background-color: var(--fkds-color-border-weak, #d7d9e0);
+
+    // Forced-colors modes paint the handle in the page colour, which hides
+    // the drag affordance; the muted system colour keeps it visible, hovered
+    // or not.
+    @media (forced-colors: active) {
+        &,
+        &:hover {
+            background-color: GrayText;
+        }
+    }
 }
 
 .layout-navigation__navigation__border__dot {

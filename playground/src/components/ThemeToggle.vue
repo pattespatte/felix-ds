@@ -124,5 +124,32 @@ import { applyTheme, currentTheme } from "../theme";
 
 .theme-toggle__input:focus-visible + .theme-toggle__label {
     box-shadow: var(--f-focus-box-shadow);
+    // Transparent, like upstream's focus pattern: forced-colors modes drop
+    // the box-shadow ring and paint this outline in a system colour instead.
+    outline: 3px solid transparent;
+}
+
+// Forced-colors modes flatten the checked fill and the inverted text to the
+// page colours, so neither theme would read as the selected one. The checked
+// segment takes the system highlight pair instead – the same pair upstream
+// paints selected items with – and an inner ring as a second cue that does
+// not depend on colour.
+@media (forced-colors: active) {
+    .theme-toggle__input:checked + .theme-toggle__label {
+        // Opted out for the ring only: box-shadow is dropped under the
+        // forced palette.
+        forced-color-adjust: none;
+        background-color: Highlight;
+        color: HighlightText;
+        box-shadow: inset 0 0 0 2px HighlightText;
+    }
+
+    // An opted-out segment keeps a transparent outline transparent, so its
+    // focus ring names the system colour; the token's box-shadow ring would
+    // paint in theme colours on the highlighted segment.
+    .theme-toggle__input:focus-visible + .theme-toggle__label {
+        box-shadow: none;
+        outline-color: CanvasText;
+    }
 }
 </style>

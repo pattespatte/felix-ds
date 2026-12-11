@@ -131,6 +131,15 @@ html:not(.theme-felix) .page-footer {
     border-top: 0.5rem solid #0c4329;
 }
 
+// Forced-colors modes flatten the band's fill. Unlike the grundtema footer,
+// whose top border above survives in a system colour, the felix band has no
+// edge to fall back on.
+@media (forced-colors: active) {
+    html.theme-felix .page-footer {
+        border-top: 1px solid CanvasText;
+    }
+}
+
 // Content column shared with the header and the nav + view row (main.scss);
 // the band above it stays full-bleed.
 .page-footer__inner {

@@ -84,7 +84,9 @@ function remove(index: number): void {
 }
 
 .file-uploader-demo__remove:focus-visible {
-    outline: none;
+    // Transparent, like upstream's focus pattern: forced-colors modes drop
+    // the box-shadow ring and paint this outline in a system colour instead.
+    outline: 3px solid transparent;
     box-shadow: var(--f-focus-box-shadow);
 }
 </style>

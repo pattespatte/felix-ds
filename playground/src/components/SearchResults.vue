@@ -205,7 +205,9 @@ a.search-results__item.search-results__item {
 }
 
 a.search-results__item.search-results__item:focus-visible {
-    outline: none;
+    // Transparent, like upstream's focus pattern: forced-colors modes drop
+    // the box-shadow ring and paint this outline in a system colour instead.
+    outline: 3px solid transparent;
     box-shadow: var(--f-focus-box-shadow);
 }
 
@@ -239,5 +241,14 @@ a.search-results__item.search-results__item:focus-visible {
 .search-results :deep(mark) {
     background-color: var(--fkds-color-feedback-background-info, #e5f1f8);
     color: inherit;
+}
+
+/* Forced-colors modes flatten the info tint, which would leave the matched
+   text unmarked; the system highlight pair keeps it standing out. */
+@media (forced-colors: active) {
+    .search-results :deep(mark) {
+        background-color: Highlight;
+        color: HighlightText;
+    }
 }
 </style>

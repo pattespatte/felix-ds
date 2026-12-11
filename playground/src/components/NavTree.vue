@@ -116,7 +116,9 @@ function isCurrent(slug: string, anchor: string): boolean {
 }
 
 .nav-tree__toggle:focus-visible {
-    outline: none;
+    // Transparent, like upstream's focus pattern: forced-colors modes drop
+    // the box-shadow ring and paint this outline in a system colour instead.
+    outline: 3px solid transparent;
     box-shadow: var(--f-focus-box-shadow);
 }
 
@@ -177,7 +179,9 @@ function isCurrent(slug: string, anchor: string): boolean {
 }
 
 .nav-tree__link:focus-visible {
-    outline: none;
+    // Transparent, like upstream's focus pattern: forced-colors modes drop
+    // the box-shadow ring and paint this outline in a system colour instead.
+    outline: 3px solid transparent;
     box-shadow: var(--f-focus-box-shadow);
 }
 
@@ -193,5 +197,18 @@ function isCurrent(slug: string, anchor: string): boolean {
     box-shadow:
         var(--f-focus-box-shadow),
         inset 4px 0 0 var(--fkds-color-text-primary, #1b1e23);
+}
+
+// Forced-colors modes flatten the fills and drop the inset bar, so the current
+// page would differ from the other links by its weight alone. The current link
+// and the open chip take the system highlight pair instead – the same pair
+// upstream paints selected items with. Focus keeps the outline from above; the
+// box-shadow ring is dropped there anyway.
+@media (forced-colors: active) {
+    .nav-tree__link[aria-current="page"],
+    .nav-tree__chevron--open {
+        background-color: Highlight;
+        color: HighlightText;
+    }
 }
 </style>
