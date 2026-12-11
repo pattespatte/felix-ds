@@ -373,6 +373,19 @@
         }
     }
 
+    // Forced-colors modes also make the entrypoint chevron invisible, so
+    // add it to the un-mask rule.
+    a.entrypoint .entrypoint__icon {
+        @media (forced-colors: active) {
+            background: none;
+            mask: none;
+
+            > use {
+                visibility: visible;
+            }
+        }
+    }
+
     // The paginator's directional buttons pick two different upstream
     // glyphs: chevrons-left on the previous button and arrow-right on the
     // next, and the latter is painted with the single downward chevron

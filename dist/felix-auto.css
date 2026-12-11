@@ -476,6 +476,15 @@
     visibility: visible;
   }
 }
+@media (forced-colors: active) {
+  :root a.entrypoint .entrypoint__icon {
+    background: none;
+    mask: none;
+  }
+  :root a.entrypoint .entrypoint__icon > use {
+    visibility: visible;
+  }
+}
 :root .paginator__previous .f-icon-chevrons-left,
 :root .paginator__next .f-icon-arrow-right {
   background-color: currentColor;
@@ -1177,6 +1186,15 @@
     visibility: visible;
   }
 }
+@media (prefers-color-scheme: light) and (forced-colors: active) {
+  :root a.entrypoint .entrypoint__icon {
+    background: none;
+    mask: none;
+  }
+  :root a.entrypoint .entrypoint__icon > use {
+    visibility: visible;
+  }
+}
 @media (prefers-color-scheme: light) {
   :root .paginator__previous .f-icon-chevrons-left,
   :root .paginator__next .f-icon-arrow-right {
@@ -1798,6 +1816,15 @@
   :root .f-icon-arrow-down > use,
   :root .f-icon-arrow-right > use,
   :root .paginator__previous .f-icon-chevrons-left > use {
+    visibility: visible;
+  }
+}
+@media (prefers-color-scheme: dark) and (forced-colors: active) {
+  :root a.entrypoint .entrypoint__icon {
+    background: none;
+    mask: none;
+  }
+  :root a.entrypoint .entrypoint__icon > use {
     visibility: visible;
   }
 }
