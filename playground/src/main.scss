@@ -355,6 +355,39 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
     }
 }
 
+// Collapsed panel on desktop. Upstream drops the panel's inline width when it
+// collapses and re-homes its toggle button in a shrink-wrapped box at the far
+// left, so one click moved both the button and the view column by the width
+// of the panel. The collapsed panel now keeps the open panel's footprint,
+// which App.vue publishes on the layout row: the column keeps its width, so
+// the view stays exactly where it was, and the button sits where the title
+// row had it. Only the column's fill, heading and tree are gone.
+@media (min-width: 40em) {
+    .layout-navigation__navigation[aria-expanded="false"] {
+        width: var(--nav-panel-width, 20rem);
+        background-color: transparent;
+
+        // Upstream's inner margin leaves room for the 4px drag border, which
+        // is not rendered while collapsed; without this the inner column would
+        // be 4px wider than the open title row.
+        .layout-navigation__navigation__inner {
+            margin-right: 1rem;
+        }
+
+        // The same box as the open title row – its 4px padding around a line
+        // of the heading's height, the button 1rem inside its right edge –
+        // with upstream's pull-out margins removed.
+        .layout-navigation__navigation__inner--minimized {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 4px 1rem 4px 4px;
+            min-height: var(--nav-title-row-height, 3.375rem);
+        }
+    }
+}
+
 // Mobile drawer for the left panel. FKUI's panel has no responsive mode of
 // its own: it mounts open at its inline pixel width (the 50%-viewport clamp
 // only runs on window resize, never on load), which on a phone covers
