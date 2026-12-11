@@ -58,6 +58,7 @@
 import { computed, onMounted, ref } from "vue";
 import pkg from "../../../package.json";
 import { views } from "../navigation";
+import { focusViewHeading } from "../router";
 
 // Same build-time source as the Kom igång view: the playground's own exact
 // FKUI dev pin (all six @fkui packages upgrade in lockstep). The span's
@@ -103,8 +104,11 @@ const fkuiVersionSuffix = computed(() => {
         : `. Senaste utgåvan är ${latestFkuiVersion.value}`;
 });
 
+// Focus follows the viewport: left on the button at the end of the page it
+// would strand keyboard visitors there, with the top of the page in view.
 function scrollToTop(): void {
     window.scrollTo({ top: 0 });
+    focusViewHeading();
 }
 </script>
 

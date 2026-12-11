@@ -493,6 +493,17 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
     font-size: var(--f-font-size-h4, 1.25rem);
 }
 
+// The view heading is a programmatic focus target (router.ts,
+// focusViewHeading): where the skip link, a view change and "Till sidans
+// topp" land. tabindex -1 keeps it out of the Tab order, and the upstream
+// stylesheet leaves the heading without an outline of its own, so the ring
+// here shows keyboard visitors where focus went. An outline rather than the
+// focus token's box-shadow ring, so it survives forced-colors modes.
+.view > h1[tabindex="-1"]:focus-visible {
+    outline: 2px solid var(--fkds-focus-indicator-color, currentColor);
+    outline-offset: 0.25rem;
+}
+
 // Anchor targets clear the sticky page header when scrolled into view.
 .view :is(h1, h2, h3, section)[id] {
     scroll-margin-top: 6.5rem;

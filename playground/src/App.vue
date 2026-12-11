@@ -15,7 +15,7 @@ import ColorModeToggle from "./components/ColorModeToggle.vue";
 import PageFooter from "./components/PageFooter.vue";
 import NavTree from "./components/NavTree.vue";
 import SearchBox from "./components/SearchBox.vue";
-import { currentRoute } from "./router";
+import { currentRoute, focusViewHeading } from "./router";
 import StartView from "./views/StartView.vue";
 import GettingStartedView from "./views/GettingStartedView.vue";
 import ComponentGuideView from "./views/ComponentGuideView.vue";
@@ -78,6 +78,21 @@ function closeMobileNav(): void {
 
 onMounted(closeMobileNav);
 provide("close-mobile-nav", closeMobileNav);
+
+// The header's skip link (FPageHeader's skipLink) must not run its default
+// action: the hash router reads every hash change as a route, and the link's
+// in-page fragment would send the visitor back to the start view. Focus moves
+// to the view's heading instead, where a view change lands too (router.ts).
+// The handler sits on the header root because the link is upstream markup.
+function onSkipLinkClick(event: MouseEvent): void {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest("a.iskiplink")) {
+        return;
+    }
+    event.preventDefault();
+    window.scrollTo({ top: 0 });
+    focusViewHeading();
+}
 
 // FLayoutLeftPanel measures the header height once at mount for the drawer's
 // top offset and never re-measures. The header now shrinks while scrolled at
@@ -165,7 +180,14 @@ onUnmounted(() => {
          their own. -->
     <f-layout-application-template>
         <template #header>
-            <f-page-header :class="{ 'page-header__root--scrolled': scrolled }">
+            <!-- skipLink enables upstream's own skip link as the first tab
+                 stop (default text "Gå direkt till innehåll"); its target is
+                 the view column, and the click handler above moves the focus. -->
+            <f-page-header
+                :class="{ 'page-header__root--scrolled': scrolled }"
+                skip-link="layout-navigation__primary"
+                @click="onSkipLinkClick"
+            >
                 <a class="app-title-link" href="#/start"
                     >felix-ds<span class="app-name-sub"> – playground</span></a
                 >

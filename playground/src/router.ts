@@ -36,6 +36,19 @@ function resolve(): Route {
 
 export const currentRoute = ref<Route>(resolve());
 
+// The document title follows the view, so browser tabs, history entries and
+// screen readers name the page the visitor is on. index.html carries the
+// title of the start view, which therefore keeps it.
+const DOCUMENT_TITLE = "felix-ds – playground";
+
+function syncDocumentTitle(route: Route): void {
+    const view = findView(route.slug);
+    document.title =
+        view === undefined || view === views[0] ? DOCUMENT_TITLE : `${view.title} – ${DOCUMENT_TITLE}`;
+}
+
+syncDocumentTitle(currentRoute.value);
+
 // A deep link ("#/slug/anchor") must scroll on first load too – the
 // hashchange listener below only sees navigation after the app is up.
 // Anchor loads take over scroll restoration so a mid-page reload cannot
@@ -47,6 +60,26 @@ if (currentRoute.value.anchor) {
 
 function scrollToTop(): void {
     window.scrollTo({ top: 0 });
+}
+
+// tabindex -1 makes the element focusable by script only; it never joins the
+// Tab order, so focusing it adds no tab stop.
+function focusTarget(element: HTMLElement | null): void {
+    if (!element) {
+        return;
+    }
+    element.setAttribute("tabindex", "-1");
+    element.focus({ preventScroll: true });
+}
+
+/**
+ * Moves focus to the heading of the current view. Keyboard and screen reader
+ * visitors then start at the content after a skip link or a view change,
+ * instead of at the top of the navigation tree. Every view begins with its
+ * h1 directly inside the view root.
+ */
+export function focusViewHeading(): void {
+    focusTarget(document.querySelector<HTMLElement>("#layout-navigation__primary .view > h1"));
 }
 
 function scrollToAnchor(anchor: string): void {
@@ -62,10 +95,16 @@ function scrollToAnchor(anchor: string): void {
     });
 }
 
+// A new view also takes over focus, once it is mounted: focus would otherwise
+// stay on the link that was activated (or be dropped when the mobile drawer
+// removes it), leaving keyboard and screen reader visitors unaware that the
+// content changed. An in-view anchor only scrolls and leaves focus where it
+// is, so keyboard visitors keep their place in the navigation tree.
 function applyRoute(previous: Route, next: Route): void {
     if (previous.slug !== next.slug) {
         scrollToTop();
         scrollToAnchor(next.anchor);
+        void nextTick(focusViewHeading);
     } else if (previous.anchor !== next.anchor) {
         scrollToAnchor(next.anchor);
     }
@@ -96,5 +135,6 @@ window.addEventListener("hashchange", () => {
         history.replaceState(null, "", normalizedHash);
     }
     currentRoute.value = next;
+    syncDocumentTitle(next);
     applyRoute(previous, next);
 });
