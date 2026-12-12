@@ -199,16 +199,15 @@ function isCurrent(slug: string, anchor: string): boolean {
         inset 4px 0 0 var(--fkds-color-text-primary, #1b1e23);
 }
 
-// Forced-colors modes flatten the fills and drop the inset bar, so the current
-// page would differ from the other links by its weight alone. The current link
-// and the open chip take the system highlight pair instead – the same pair
-// upstream paints selected items with. Focus keeps the outline from above; the
-// box-shadow ring is dropped there anyway.
+// Forced-colors modes keep link and text colours native (full system
+// contrast), but drop the box-shadow inset bar – so the current page would
+// differ from the other links by its weight alone. The bar is redrawn as a
+// border, which keeps a system colour. The open chip falls back to the native
+// rendering (colour and rotation), like the chevron did before.
 @media (forced-colors: active) {
-    .nav-tree__link[aria-current="page"],
-    .nav-tree__chevron--open {
-        background-color: Highlight;
-        color: HighlightText;
+    .nav-tree__link[aria-current="page"] {
+        border-left: 4px solid CanvasText;
+        padding-left: calc(1rem - 4px);
     }
 }
 </style>
