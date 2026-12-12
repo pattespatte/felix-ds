@@ -14,6 +14,17 @@ import { applyTheme, currentTheme } from "../theme";
                 @change="applyTheme('fkui')"
             />
             <span class="theme-toggle__label">
+                <span class="theme-toggle__check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path
+                            d="M3.5 8.5 6.5 11.5 12.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </span>
                 <span class="theme-toggle__label--full">FKUI grundtema</span>
                 <span class="theme-toggle__label--short">FKUI</span>
             </span>
@@ -28,6 +39,17 @@ import { applyTheme, currentTheme } from "../theme";
                 @change="applyTheme('felix')"
             />
             <span class="theme-toggle__label">
+                <span class="theme-toggle__check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path
+                            d="M3.5 8.5 6.5 11.5 12.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </span>
                 <span class="theme-toggle__label--full">felix-tema</span>
                 <span class="theme-toggle__label--short">felix</span>
             </span>
@@ -84,6 +106,34 @@ import { applyTheme, currentTheme } from "../theme";
     white-space: nowrap;
 }
 
+// Checkbox-style marker: a filled segment alone does not say "selected" –
+// least of all in forced-colors modes, where fills flatten. Both segments
+// carry the box (empty here, check when selected) so the two options keep the
+// same width, and the glyph follows currentColor: inverted text on the
+// checked fill, header text on the unchecked one, system colours under a
+// forced palette.
+.theme-toggle__check {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+    border: 2px solid currentColor;
+    border-radius: 0.25rem;
+}
+
+.theme-toggle__check svg {
+    width: 0.625rem;
+    height: 0.625rem;
+    opacity: 0;
+}
+
+.theme-toggle__input:checked + .theme-toggle__label .theme-toggle__check svg {
+    opacity: 1;
+}
+
 // On portrait phones even the controls' own header row is too narrow for the
 // full names (the row needs ~330px plus the header's own padding). Below
 // 416px the distinctive parts of the names stand in; both variants contain
@@ -131,17 +181,16 @@ import { applyTheme, currentTheme } from "../theme";
 
 // Forced-colors modes flatten the checked fill and the inverted text to the
 // page colours, so neither theme would read as the selected one. The checked
-// segment takes the system highlight pair instead – the same pair upstream
-// paints selected items with – and an inner ring as a second cue that does
-// not depend on colour.
+// segment keeps the system highlight pair, and the checkbox marker is the
+// selection cue that does not depend on colour: an empty box versus a check
+// in the system text colour.
 @media (forced-colors: active) {
     .theme-toggle__input:checked + .theme-toggle__label {
-        // Opted out for the ring only: box-shadow is dropped under the
-        // forced palette.
+        // Opted out so the fill stays: without it the marker would be the
+        // only remaining cue, and the segment reads better with both.
         forced-color-adjust: none;
         background-color: Highlight;
         color: HighlightText;
-        box-shadow: inset 0 0 0 2px HighlightText;
     }
 
     // An opted-out segment keeps a transparent outline transparent, so its
