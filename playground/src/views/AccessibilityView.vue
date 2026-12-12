@@ -92,16 +92,15 @@ const rows: ComponentRow[] = (Object.keys(fkuiComponentLinks) as FkuiComponentNa
                 öppna listruta skannas separat – sammanlagt {{ scanCount }} skanningar per körning
                 ({{ views.length }} vyer × 2 färglägen + 2). Noll överträdelser är ett villkor för
                 varje utgivning av paketet. Inga axe-regler är avstängda: ett fel som dyker upp
-                ska åtgärdas eller spåras till komponenterna uppströms – aldrig döljas. Temat hanterar också
-                <strong>Windows high contrast mode</strong> (CSS <code>forced-colors: active</code>):
-                axe hittar de fel som går att upptäcka automatiskt – kontraster, namn och roller bland
-                annat. Full efterlevnad av WCAG kräver också manuell granskning:
-                tangentbordsordningen i praktiken, test med skärmläsare samt innehållets språk och
-                struktur. Automatiserade
-                verktyg fänger vanligen omkring en tredjedel av WCAG:s efterlevnadskriterier.
-                <strong>Windows high contrast mode</strong> påverkar inte testresultaten på något sätt,
-                men får manuell granskning att komplettera resultaten med kontroller av synlighet
-                och färgkontrast i läget.
+                ska åtgärdas eller spåras till komponenterna uppströms – aldrig döljas.
+            </p>
+            <p>
+                Utöver axe skannas varje vy också med kontroller av hopp till innehållet, fokus
+                efter vybyte och dokumenttitel (e2e/a11y-behavior.spec.ts). Högkontrastläget i
+                operativsystemet (CSS <code>forced-colors: active</code>) är delvis testat: fels
+                tab, fokusmarkering och temaväljarens valda segment är verifierade i emulatorn,
+                men en kontroll på riktig maskin med Windows högkontrast återstår.
+            </p>
         </section>
 
         <section id="komponenter" aria-labelledby="komponenter-heading" class="demo">
