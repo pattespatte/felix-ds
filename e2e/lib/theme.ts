@@ -7,7 +7,7 @@ export const THEME_STORAGE_KEY = "felix-playground-theme";
 export const COLOR_MODE_STORAGE_KEY = "felix-playground-color-mode";
 
 export type ThemeName = "fkui" | "felix";
-export type ColorMode = "light" | "dark";
+export type ColorMode = "light" | "dark" | "system";
 
 export interface ThemeConfig {
     theme: ThemeName;

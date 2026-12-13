@@ -5,6 +5,7 @@ export const COLOR_MODE_STORAGE_KEY = "felix-playground-color-mode";
 
 export type ThemeName = "fkui" | "felix";
 export type ColorMode = "light" | "dark";
+export type ColorModePreference = ColorMode | "system";
 
 function storedTheme(): ThemeName {
     return localStorage.getItem(THEME_STORAGE_KEY) === "felix" ? "felix" : "fkui";
@@ -39,25 +40,35 @@ export function restoreTheme(): void {
     setTheme(urlTheme() ?? storedTheme());
 }
 
-// Color mode follows the system preference until the user makes an explicit
-// choice (the toggle persists one); with no stored choice, system changes
-// keep driving the page. The dark scope is attribute-based so it composes
+// The color-mode preference (light, dark or system) is kept apart from the
+// resolved mode that drives the DOM: "system" resolves through the media
+// query and keeps following it live, while an explicit light/dark choice
+// overrides the system until changed. With no stored choice the preference
+// defaults to "system". The dark scope is attribute-based so it composes
 // with the theme-felix class (profile × mode are orthogonal axes).
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-function storedMode(): ColorMode | null {
+function storedMode(): ColorModePreference | null {
     const stored = localStorage.getItem(COLOR_MODE_STORAGE_KEY);
-    return stored === "dark" || stored === "light" ? stored : null;
+    return stored === "dark" || stored === "light" || stored === "system"
+        ? stored
+        : null;
 }
 
-/** Reads ?mode=light|dark – null when missing or invalid. */
-function urlColorMode(): ColorMode | null {
+/** Reads ?mode=light|dark|system – null when missing or invalid. */
+function urlColorMode(): ColorModePreference | null {
     const value = new URLSearchParams(window.location.search).get("mode");
-    return value === "dark" || value === "light" ? value : null;
+    return value === "dark" || value === "light" || value === "system"
+        ? value
+        : null;
 }
 
 function systemMode(): ColorMode {
     return prefersDark.matches ? "dark" : "light";
+}
+
+function resolveMode(preference: ColorModePreference): ColorMode {
+    return preference === "system" ? systemMode() : preference;
 }
 
 function setColorMode(mode: ColorMode): void {
@@ -69,15 +80,17 @@ function setColorMode(mode: ColorMode): void {
     }
 }
 
-export const currentColorMode = ref<ColorMode>(storedMode() ?? systemMode());
+export const currentColorMode = ref<ColorMode>(
+    resolveMode(storedMode() ?? "system"),
+);
+export const currentColorModePreference = ref<ColorModePreference>(
+    storedMode() ?? "system",
+);
 
-export function applyColorMode(mode: ColorMode): void {
-    setColorMode(mode);
-    localStorage.setItem(COLOR_MODE_STORAGE_KEY, mode);
-}
-
-export function toggleColorMode(): void {
-    applyColorMode(currentColorMode.value === "dark" ? "light" : "dark");
+export function applyColorMode(preference: ColorModePreference): void {
+    currentColorModePreference.value = preference;
+    setColorMode(resolveMode(preference));
+    localStorage.setItem(COLOR_MODE_STORAGE_KEY, preference);
 }
 
 /**
@@ -86,13 +99,15 @@ export function toggleColorMode(): void {
  * persisted – the same precedence as ?profile=.
  */
 export function restoreColorMode(): void {
-    setColorMode(urlColorMode() ?? storedMode() ?? systemMode());
+    const preference = urlColorMode() ?? storedMode() ?? "system";
+    currentColorModePreference.value = preference;
+    setColorMode(resolveMode(preference));
 }
 
 prefersDark.addEventListener("change", (event) => {
-    // Only follow the system while the user has not made an explicit choice,
-    // stored or carried by the ?mode= parameter.
-    if (storedMode() === null && urlColorMode() === null) {
+    // Only follow the system while the effective preference is "system":
+    // no explicit choice yet, "system" stored, or carried by ?mode=system.
+    if ((urlColorMode() ?? storedMode() ?? "system") === "system") {
         setColorMode(event.matches ? "dark" : "light");
     }
 });

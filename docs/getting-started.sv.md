@@ -126,7 +126,7 @@ html.theme-felix[data-color-mode="dark"] {
 
 Varje scope skriver ut hela tokenytan. Specificitetssteget (`:root` < `html.theme-felix` / `html[data-color-mode="dark"]` < den kombinerade selektorn) löser alla kombinationer utan `!important`. Mixinerna sätter också `color-scheme` per läge, så att nativa kontroller och rullningslister följer med.
 
-I playgrounden gör färglägesknappen (sol/måne) uppe till höger exakt detta. Den följer systeminställningen tills användaren väljer själv. Valet sparas då i `localStorage`.
+I playgrounden gör färglägesväljaren uppe till höger exakt detta. Den har tre lägen – ljust, systemets och mörkt – där systemläget följer operativsystemets inställning live och de manuella lägena skriver över den. Valet sparas då i `localStorage`.
 
 ## Design tokens i DTCG-format
 

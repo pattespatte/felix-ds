@@ -126,7 +126,7 @@ html.theme-felix[data-color-mode="dark"] {
 
 Every scope emits the complete token surface. The specificity ladder (`:root` < `html.theme-felix` / `html[data-color-mode="dark"]` < the combined selector) resolves all combinations without `!important`. The mixins also set `color-scheme` per mode, so native controls and scrollbars follow along.
 
-In the playground, the color mode button (sun/moon) in the top right does exactly this. It follows the system preference until the user makes an explicit choice. The choice is then saved to `localStorage`.
+In the playground, the color mode selector in the top right does exactly this. It has three choices – light, system and dark – where the system choice follows the operating system's preference live and the manual choices override it. The choice is then saved to `localStorage`.
 
 ## Design tokens in DTCG format
 

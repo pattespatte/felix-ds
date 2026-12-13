@@ -29,17 +29,18 @@ const categories = views.filter((view) => view.slug !== "start");
                 gäller – därför behövs inget <code>!important</code>.
             </p>
             <p>
-                Växla tema med väljaren uppe till höger.
-                Sol/måne-knappen bredvid växlar mellan ljust och mörkt
-                läge. Sidan byter utseende direkt, utan omladdning.
-                Färgläget följer systeminställningen tills du väljer
-                själv.
+                Växla tema med väljaren uppe till höger. Färglägesväljaren
+                bredvid har tre lägen: ljust, systemets och mörkt. I
+                systemläget följer sidan operativsystemets inställning och
+                byter läge direkt när den ändras. Sidan byter utseende
+                direkt, utan omladdning.
             </p>
             <p>
                 Du kan också styra båda valen från adressen:
                 <code>?profile=felix</code> eller <code>?profile=fkui</code>
-                väljer temaprofil och <code>?mode=light</code> eller
-                <code>?mode=dark</code> väljer färgläge – till exempel
+                väljer temaprofil och <code>?mode=light</code>,
+                <code>?mode=dark</code> eller <code>?mode=system</code>
+                väljer färgläge – till exempel
                 <code>/?profile=felix&amp;mode=dark#/formular</code>.
             </p>
             <ul>
