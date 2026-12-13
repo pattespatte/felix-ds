@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import {
     computed,
-    nextTick,
     onMounted,
     onUnmounted,
     provide,
     ref,
-    watch,
     type Component,
 } from "vue";
 import { FLayoutApplicationTemplate, FLayoutLeftPanel, FPageHeader } from "@fkui/vue";
@@ -119,40 +117,11 @@ onUnmounted(() => {
     headerObserver?.disconnect();
 });
 
-// Collapsed-panel geometry (main.scss, "Collapsed panel on desktop").
-// Upstream drops the panel's inline width when it collapses and re-homes its
-// toggle button in a shrink-wrapped box at the far left, so one click moved
-// both the button and the view column by the width of the panel. The open
-// panel's footprint is published as custom properties on the layout row
-// instead: the row keeps the width and the collapsed button is placed from
-// the title row's box. panelWidth is public instance state, like isOpen and
-// offsetTop above.
-const navTitleRowHeight = ref(0);
-
-// The title row only exists while the panel is open (upstream removes it with
-// v-if), so it is measured at mount, where the panel starts open on desktop,
-// and again whenever the panel reopens.
-function measureNavTitleRow(): void {
-    navTitleRowHeight.value =
-        document.querySelector(".layout-navigation__navigation__inner__title")?.getBoundingClientRect()
-            .height ?? 0;
-}
-
-watch(
-    () => leftPanel.value?.isOpen,
-    (isOpen) => {
-        if (isOpen) {
-            void nextTick(measureNavTitleRow);
-        }
-    },
-);
-
-onMounted(measureNavTitleRow);
-
-const panelFootprint = computed(() => ({
-    "--nav-panel-width": `${leftPanel.value?.panelWidth ?? 320}px`,
-    "--nav-title-row-height": `${navTitleRowHeight.value}px`,
-}));
+// Collapsed panel: upstream drops the panel's inline width when it
+// collapses and re-homes its toggle button in a shrink-wrapped box at the
+// far left. That is the intended geometry now (main.scss): the nav column
+// becomes a narrow rail and the view column absorbs the freed width, so
+// nav and view fill the row in both states. No footprint bookkeeping here.
 
 // Shrinks the header band while the page is scrolled (the CSS lives in
 // main.scss; the class lands on FPageHeader's root element). A small
@@ -201,12 +170,7 @@ onUnmounted(() => {
             </f-page-header>
         </template>
 
-        <f-layout-left-panel
-            ref="leftPanel"
-            nav-label="Komponenter"
-            initial-width="320"
-            :style="panelFootprint"
-        >
+        <f-layout-left-panel ref="leftPanel" nav-label="Komponenter" initial-width="320">
             <template #heading>
                 <p class="shell-nav-title">Komponenter</p>
             </template>

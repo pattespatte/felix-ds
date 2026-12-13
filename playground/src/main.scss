@@ -296,11 +296,20 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
     min-width: 0;
 }
 
-// The panel's own collapse button is absolutely positioned; with a static
-// panel it needs this row as its containing block or it drifts to the page's
-// right edge.
+// Title row: collapse button first, heading second. Upstream renders the
+// heading slot before its own button and pins the button absolutely to the
+// row's right edge; making the button static and pulling it first with
+// `order` reverses the visual order without touching upstream markup. The
+// DOM order stays as upstream emits it, which is safe because the heading
+// is plain text – not focusable, not interactive – so tab order is
+// unaffected. Specificity (0,2,0) beats upstream's title-row button rule
+// (0,1,1).
 .layout-navigation__navigation__inner__title {
-    position: relative;
+    .layout-navigation__navigation__inner__button {
+        position: static;
+        right: auto;
+        order: -1;
+    }
 }
 
 .layout-navigation__navigation__border {
@@ -365,35 +374,21 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
     }
 }
 
-// Collapsed panel on desktop. Upstream drops the panel's inline width when it
-// collapses and re-homes its toggle button in a shrink-wrapped box at the far
-// left, so one click moved both the button and the view column by the width
-// of the panel. The collapsed panel now keeps the open panel's footprint,
-// which App.vue publishes on the layout row: the column keeps its width, so
-// the view stays exactly where it was, and the button sits where the title
-// row had it. Only the column's fill, heading and tree are gone.
+// Collapsed panel on desktop: upstream drops the panel's inline width and
+// re-homes its toggle button in a shrink-wrapped minimized box at the far
+// left, and the drag border is not rendered. The static, flex-shrink: 0 nav
+// column above simply becomes that narrow rail, and the primary column's
+// flex: 1 absorbs the freed width – nav and view keep filling the row at
+// every panel state, with the view growing when the panel collapses.
 @media (min-width: 40em) {
+    // Upstream's minimized box carries pull-out margins (−0.6rem left) that
+    // land the collapsed toggle 14px left of (and 4px above) the open title
+    // row's button. Restoring the title row's 4px padding on top of the
+    // pull-out (4px + 0.6rem ≈ 0.85rem) keeps the toggle in the same spot
+    // in both panel states.
     .layout-navigation__navigation[aria-expanded="false"] {
-        width: var(--nav-panel-width, 20rem);
-        background-color: transparent;
-
-        // Upstream's inner margin leaves room for the 4px drag border, which
-        // is not rendered while collapsed; without this the inner column would
-        // be 4px wider than the open title row.
-        .layout-navigation__navigation__inner {
-            margin-right: 1rem;
-        }
-
-        // The same box as the open title row – its 4px padding around a line
-        // of the heading's height, the button 1rem inside its right edge –
-        // with upstream's pull-out margins removed.
         .layout-navigation__navigation__inner--minimized {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            margin: 0;
-            padding: 4px 1rem 4px 4px;
-            min-height: var(--nav-title-row-height, 3.375rem);
+            padding: 4px 0 4px 0.85rem;
         }
     }
 }
@@ -479,11 +474,11 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
 // Routed views: content container inside the centered nav + view row (the
 // shell's main element still spans the full viewport). Left-aligned next to
 // the nav column on purpose – only the row is centered, not its content.
-// 52rem is the row's content width with the 20rem nav column open, so the
-// view fills the column exactly; with the panel collapsed the view keeps
-// this width and the row gains air on the right.
+// No width cap of its own: the view fills the primary column, which is
+// flex: 1 next to the nav – 52rem with the 20rem panel open (72rem row
+// minus panel), and wider when the panel collapses to its rail, so nav and
+// view together always fill the row.
 .view {
-    max-width: 52rem;
     padding: 1.5rem 1.5rem 4rem;
     box-sizing: border-box;
 }
