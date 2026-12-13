@@ -387,9 +387,39 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
     // pull-out (4px + 0.6rem ≈ 0.85rem) keeps the toggle in the same spot
     // in both panel states.
     .layout-navigation__navigation[aria-expanded="false"] {
+        // The collapsed rail's width, pinned: upstream drops the inline
+        // panel width when collapsed and the column shrink-wraps the
+        // minimized button (≈71px today). An explicit width is also what
+        // makes the collapse/expand transition below possible – width
+        // cannot tween to or from auto.
+        width: 4.45rem;
+
         .layout-navigation__navigation__inner--minimized {
             padding: 4px 0 4px 0.85rem;
         }
+    }
+}
+
+// Collapse/expand tween: the rail's width animates between the inline panel
+// width and the pinned collapsed width above, and the primary column's
+// flex: 1 absorbs the freed space in the same frames. The inner tree still
+// swaps instantly (upstream v-if), so overflow: hidden clips it at the
+// moving edge instead of letting it spill over the content. Gated on
+// no-preference like the header shrink above – reduced-motion users (and
+// the Playwright visual suite) get the instant switch. Desktop only: below
+// 40em the panel is a fixed drawer whose width must not tween.
+@media (min-width: 40em) and (prefers-reduced-motion: no-preference) {
+    .layout-navigation__navigation {
+        overflow: hidden;
+        transition: width 0.2s ease;
+    }
+
+    // Drag-resize writes the panel width on every mousemove; the tween
+    // would lag behind the pointer, so it steps aside while the border
+    // handle is pressed.
+    .layout-navigation:has(.layout-navigation__navigation__border:active)
+        .layout-navigation__navigation {
+        transition: none;
     }
 }
 
