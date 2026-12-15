@@ -5154,7 +5154,7 @@ input[type=search]:focus-visible,
   .radio-button-group--horizontal .radio-button-group__content {
     flex-direction: column;
   }
-  .radio-button-group--horizontal .radio-button-group__content .radio-button {
+  .radio-button-group--horizontal .radio-button-group__content .radio-button:not(:last-child) {
     margin-bottom: 1rem;
   }
 }
@@ -6355,7 +6355,6 @@ input[type=search]:focus-visible,
 .wizard-step {
   display: grid;
   grid-template: "wizard-step__line-up wizard-step__step-of" min-content "wizard-step__icon-container wizard-step__header" min-content "wizard-step__content wizard-step__content" min-content/min-content 1fr;
-  gap: 0 0.5rem;
 }
 .wizard-step:first-of-type .wizard-step__line-up {
   border: 0;
@@ -6391,6 +6390,9 @@ input[type=search]:focus-visible,
   color: var(--fkds-color-text-primary);
   transition: background-color 400ms ease-out, border-color 400ms ease-out, opacity 400ms ease-out;
 }
+.wizard-step .wizard-step-body {
+  margin-left: 0.5rem;
+}
 @media (max-width: 639.98px) {
   .wizard-step .wizard-step-body__border-container {
     display: none;
@@ -6404,11 +6406,13 @@ input[type=search]:focus-visible,
 }
 .wizard-step .wizard-step__header {
   grid-area: wizard-step__header;
+  margin-left: 0.5rem;
 }
 .wizard-step .wizard-step__step-of {
   color: var(--fkds-color-text-secondary);
   font-weight: normal;
   font-size: 1rem;
+  margin-left: 0.5rem;
 }
 .wizard-step .wizard-step__line-down,
 .wizard-step .wizard-step__icon-container__line-down,
@@ -7156,7 +7160,6 @@ body {
   --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
   --f-box-modal-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
   --f-input-shadow-inset: inset 0 2px 3px rgba(0, 0, 0, 0.1);
-  --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
   --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
   --f-font-size-default-rem: 16px;
   --f-font-size-default-large-up-rem: 16px;
@@ -7330,7 +7333,7 @@ body {
   --fkds-color-footer-text-primary: var(--fkds-palette-color-neutral-0);
   --fkds-focus-indicator-color: var(--fkds-palette-color-neutral-900);
   --fkds-focus-indicator-color-background: var(--fkds-palette-color-neutral-0);
-  --fkui-theme-default-version: "7.0.0";
+  --fkui-theme-default-version: "7.0.1";
   color-scheme: light;
   --f-font-family: "Noto Sans", system-ui, sans-serif;
   --f-font-weight-bold: 600;
@@ -7782,7 +7785,6 @@ body {
   --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
   --f-box-modal-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
   --f-input-shadow-inset: inset 0 2px 3px rgba(0, 0, 0, 0.1);
-  --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
   --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
   --f-font-size-default-rem: 16px;
   --f-font-size-default-large-up-rem: 16px;
@@ -7956,7 +7958,7 @@ body {
   --fkds-color-footer-text-primary: var(--fkds-palette-color-neutral-0);
   --fkds-focus-indicator-color: var(--fkds-palette-color-neutral-900);
   --fkds-focus-indicator-color-background: var(--fkds-palette-color-neutral-0);
-  --fkui-theme-default-version: "7.0.0";
+  --fkui-theme-default-version: "7.0.1";
   color-scheme: light;
   --f-font-family: "Noto Sans", system-ui, sans-serif;
   --f-font-weight-bold: 600;
@@ -8408,7 +8410,6 @@ html[data-color-mode=dark] {
   --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
   --f-box-modal-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
   --f-input-shadow-inset: inset 0 2px 3px rgba(0, 0, 0, 0.1);
-  --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
   --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
   --f-font-size-default-rem: 16px;
   --f-font-size-default-large-up-rem: 16px;
@@ -8582,7 +8583,7 @@ html[data-color-mode=dark] {
   --fkds-color-footer-text-primary: var(--fkds-palette-color-neutral-0);
   --fkds-focus-indicator-color: var(--fkds-palette-color-neutral-0);
   --fkds-focus-indicator-color-background: var(--fkds-palette-color-neutral-900);
-  --fkui-theme-default-version: "7.0.0";
+  --fkui-theme-default-version: "7.0.1";
   color-scheme: dark;
   --f-font-family: "Noto Sans", system-ui, sans-serif;
   --f-font-weight-bold: 600;
