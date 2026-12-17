@@ -7,7 +7,9 @@
 // the way to scope the theme to a custom selector.
 
 @use "../fonts/fonts";
-@use "../theme/default" as felix;
+// The module's global :root entry is off – this file emits its own scoped
+// ladder below; leaving it on would duplicate the light theme in the output.
+@use "../theme/default" as felix with ($global: false);
 
 :root {
     @include felix.light;

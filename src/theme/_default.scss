@@ -67,10 +67,21 @@
     }
 }
 
-// Global entry: the composed light theme on `:root`, matching the
-// prebuilt `dist/felix.css` scope ladder. Callers that want another scope
-// use the mixins above instead.
-:root {
-    @include themeDefault.light;
-    @include light.theme;
+// Configuration flag for the global entry below. True by default so the
+// documented global path – a plain `@use "@pattespatte/felix-ds/src/index"`
+// (see src/index.scss) – keeps its one-import light theme. Scope-switching
+// callers (the playground, the prebuilt entries) turn it off and emit the
+// mixins into their own selectors instead:
+// `@use "..." as felix with ($global: false);`
+$global: true !default;
+
+// Global entry: the composed light theme on `:root`, matching the prebuilt
+// `dist/felix.css` scope ladder. Gated on the flag above – without the gate
+// every `@use` of this module drags the felix profile into the consumer's
+// global scope, which is exactly what the opt-out exists to prevent.
+@if $global {
+    :root {
+        @include themeDefault.light;
+        @include light.theme;
+    }
 }

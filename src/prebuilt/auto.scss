@@ -7,7 +7,10 @@
 // scripts/build-css.ts.
 
 @use "../fonts/fonts";
-@use "../theme/default" as felix;
+// The module's global :root entry is off – the auto block below is the
+// complete emission, and an unconditional light :root would sit outside
+// the prefers-color-scheme media queries.
+@use "../theme/default" as felix with ($global: false);
 
 :root {
     @include felix.auto;
