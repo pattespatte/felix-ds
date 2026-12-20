@@ -1,17 +1,29 @@
 <script setup lang="ts">
-import { applyTheme, currentTheme } from "../theme";
+import { applyTheme, currentTheme, type ThemeName } from "../theme";
+
+// Both options render from one list so the markup (input + check glyph +
+// full/short label pair) cannot drift between the themes (WCAG 2.5.3: the
+// short label stays contained in the full one).
+const options: { value: ThemeName; labelFull: string; labelShort: string }[] = [
+    { value: "fkui", labelFull: "FKUI grundtema", labelShort: "FKUI" },
+    { value: "felix", labelFull: "felix-tema", labelShort: "felix" },
+];
 </script>
 
 <template>
     <div class="theme-toggle" role="radiogroup" aria-label="Temaväljare">
-        <label class="theme-toggle__option">
+        <label
+            v-for="option in options"
+            :key="option.value"
+            class="theme-toggle__option"
+        >
             <input
                 class="theme-toggle__input"
                 type="radio"
                 name="theme"
-                value="fkui"
-                :checked="currentTheme === 'fkui'"
-                @change="applyTheme('fkui')"
+                :value="option.value"
+                :checked="currentTheme === option.value"
+                @change="applyTheme(option.value)"
             />
             <span class="theme-toggle__label">
                 <span class="theme-toggle__check" aria-hidden="true">
@@ -25,33 +37,8 @@ import { applyTheme, currentTheme } from "../theme";
                         />
                     </svg>
                 </span>
-                <span class="theme-toggle__label--full">FKUI grundtema</span>
-                <span class="theme-toggle__label--short">FKUI</span>
-            </span>
-        </label>
-        <label class="theme-toggle__option">
-            <input
-                class="theme-toggle__input"
-                type="radio"
-                name="theme"
-                value="felix"
-                :checked="currentTheme === 'felix'"
-                @change="applyTheme('felix')"
-            />
-            <span class="theme-toggle__label">
-                <span class="theme-toggle__check" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none">
-                        <path
-                            d="M3.5 8.5 6.5 11.5 12.5 4.5"
-                            stroke="currentColor"
-                            stroke-width="2.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
-                    </svg>
-                </span>
-                <span class="theme-toggle__label--full">felix-tema</span>
-                <span class="theme-toggle__label--short">felix</span>
+                <span class="theme-toggle__label--full">{{ option.labelFull }}</span>
+                <span class="theme-toggle__label--short">{{ option.labelShort }}</span>
             </span>
         </label>
     </div>
