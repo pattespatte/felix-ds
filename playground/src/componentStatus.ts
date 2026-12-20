@@ -37,7 +37,7 @@ const DEPRECATED: ComponentStatus = {
     variant: "error",
 };
 
-export const componentStatuses: Record<FkuiComponentName, ComponentStatus> = {
+const componentStatuses: Record<FkuiComponentName, ComponentStatus> = {
     FBankAccountNumberTextField: PRODUCTION_READY,
     FBadge: PRODUCTION_READY,
     FBankgiroTextField: PRODUCTION_READY,
