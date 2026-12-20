@@ -1,0 +1,53 @@
+name: Cleanup guard
+
+# Mechanical regrowth guards (checklist §5): knip for unused code/deps, jscpd
+# for duplicates. Runs on push to main and pull requests touching code paths,
+# so new dead code or copy-paste fails loudly instead of waiting for the next
+# cleanup round. knip's baseline false positives live in knip.json and
+# .knip-suppressions.json; jscpd's intentional mirrors are ignored below.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "playground/src/**"
+      - "scripts/**"
+      - "package.json"
+      - "knip.json"
+      - ".knip-suppressions.json"
+  pull_request:
+    paths:
+      - "src/**"
+      - "playground/src/**"
+      - "scripts/**"
+      - "package.json"
+      - "knip.json"
+      - ".knip-suppressions.json"
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: knip – unused files, exports, dependencies
+        run: |
+          bunx knip --check-suppressions
+      - name: jscpd – duplicates in code dirs
+        run: |
+          out=$(bunx jscpd playground/src src scripts \
+            --ignore "**/*.test.ts" --ignore "e2e/**" \
+            --ignore "src/theme/dark/**" --ignore "src/theme/light/**" \
+            --ignore "scripts/accessibility-basis.ts")
+          echo "$out" | tail -20
+          if echo "$out" | grep -q "Found 0 clones."; then
+            echo "jscpd clean"
+          else
+            echo "jscpd found clones – see output above"
+            exit 1
+          fi

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suppressions": {
+    "e2e/lib/theme.ts": {
+      "types": {
+        "ColorMode": {},
+        "ThemeName": {}
+      }
+    }
+  }
+}
