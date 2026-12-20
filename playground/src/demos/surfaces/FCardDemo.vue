@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { FButton, FCard, useModal } from "@fkui/vue";
 import ComponentHeading from "../../components/ComponentHeading.vue";
-import FCardModalContent from "../../components/modals/FCardModalContent.vue";
+import FModalContent from "../../components/modals/FModalContent.vue";
 
 // Modalen öppnas programmatiskt (v7) – varje modal är en egen komponent.
 const { openModal } = useModal();
 
 async function open(): Promise<void> {
-    await openModal(FCardModalContent);
+    await openModal(FModalContent);
 }
 </script>
 
