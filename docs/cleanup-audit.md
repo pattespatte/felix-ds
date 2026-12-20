@@ -87,4 +87,18 @@ Off-limits/dist css clones (108) excluded; en/sv doc twins, `tokens/dark.json`�
 - `gitleaks` not runnable via bunx ("could not determine executable"); no npm lockfile for `npm audit` (bun.lockb) – `bun pm audit` unknown command. Secrets: `.env*` gitignored; no tokens found in greps of tracked files during this audit (not a full gitleaks substitute).
 - `ts-prune` unmaintained per checklist – not used; knip covers.
 
-*Stage A audit complete. Human checkpoint: strike anything doubtful before Stage B removals.*
+*Stage A audit complete. Human checkpoint: strike anything doubtful before Stage B removals.* — owner cleared all Stage B items.
+
+## Resolution log (Stage B/C outcomes, branch chore/cleanup-2026-12-20)
+
+- **1.1–1.6 unexports** — done, commit f0775a2 (`chore(cleanup): unexport playground symbols with zero external importers`). knip clean afterwards; remainders are whitelisted false positives only.
+- **1.8/1.9 whitelists** — kept (build-css entries; icon-lib path-read dep). knip config not yet added (Stage F enforcement proposal pending owner).
+- **§7 parity:capture** — RETIRED false positive (consumer recipe, file intentionally absent here); visual-parity-kit docs untouched.
+- **3.13 ThemeToggle v-for** — done, 9e5c6df.
+- **3.4 ModeIcon extraction** — done, b139499 (trigger + menu share one glyph source).
+- **3.5 modal twins** — done, e41e3b9: FCardModalContent.vue deleted, FCardDemo reuses FModalContent (files were identical modulo one comment).
+- **3.6+3.7 demo scss** — done, d10e4a4: `.demo-link-button` / `.demo-input` shared classes in main.scss.
+- **3.9 fkui.ts packument loading** — done, e0a85ab.
+- **3.12 theme mixins** — done, 9143842 with regenerated dist (css-parity gate requires src/dist in lockstep; dist diff is property-order-only inside two rules).
+- **Skipped by owner scope**: 3.1–3.3, 3.8, 3.10 (test-code items), 1.7 (e2e types), 3.11 (docs-generation contract — investigate-only), theme dark/light mirrors and en/sv doc twins (intentional).
+- **Metrics before/after** in reports/metrics-before.txt / reports/metrics-after.txt: playground/src 8370 → 8243 LOC (−127), src 1384 → 1383, docs md +90 (this audit doc), dist 704K unchanged.
