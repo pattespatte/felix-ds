@@ -47,12 +47,12 @@
     "@fkui/theme-default": ">=7.0.0 <8.0.0"
   },
   "devDependencies": {
-    "@fkui/date": "7.0.1",
-    "@fkui/design": "7.0.1",
-    "@fkui/icon-lib-default": "7.0.1",
-    "@fkui/logic": "7.0.1",
-    "@fkui/theme-default": "7.0.1",
-    "@fkui/vue": "7.0.1",
+    "@fkui/date": "7.1.0",
+    "@fkui/design": "7.1.0",
+    "@fkui/icon-lib-default": "7.1.0",
+    "@fkui/logic": "7.1.0",
+    "@fkui/theme-default": "7.1.0",
+    "@fkui/vue": "7.1.0",
     "@phosphor-icons/vue": "^2.2.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.3",
