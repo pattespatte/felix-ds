@@ -1,0 +1,4 @@
+{
+  "ignore": ["src/prebuilt/**"],
+  "ignoreDependencies": ["@fkui/icon-lib-default"]
+}
