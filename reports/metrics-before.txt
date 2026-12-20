@@ -1,0 +1,8 @@
+LOC src:     1384 total
+LOC playground/src:     8370 total
+LOC scripts:     3558 total
+LOC docs md:     3125 total
+zsh:3: number expected
+zsh:3: number expected
+deps devDeps:  peerDeps: 
+704K	dist

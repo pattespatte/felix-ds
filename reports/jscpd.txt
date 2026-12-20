@@ -1,0 +1,525 @@
+Resolving dependencies
+Resolved, downloaded and extracted [2]
+Clone found (markdown)
+ - README.md:markdown [57:69 - 63:4] (7 lines, 60 tokens)
+   docs/README.en.md:markdown [57:61 - 63:4]
+Clone found (css)
+ - dist/felix-auto.css [1:1 - 36:8] (36 lines, 233 tokens)
+   dist/felix-complete.css [7066:1 - 7101:8]
+Clone found (css)
+ - dist/felix-auto.css [1:1 - 36:8] (36 lines, 233 tokens)
+   dist/felix.css [1:1 - 36:8]
+Clone found (css)
+ - dist/felix-auto.css [39:36 - 197:65] (159 lines, 2321 tokens)
+   dist/felix-auto.css [671:35 - 829:65]
+Clone found (css)
+ - dist/felix-auto.css [40:3 - 468:4] (429 lines, 6345 tokens)
+   dist/felix-complete.css [7101:1 - 7529:2]
+Clone found (css)
+ - dist/felix-auto.css [40:9 - 197:65] (158 lines, 2317 tokens)
+   dist/felix-complete.css [7726:28 - 7883:63]
+Clone found (css)
+ - dist/felix-auto.css [268:84 - 273:68] (6 lines, 132 tokens)
+   dist/felix-auto.css [900:84 - 905:68]
+Clone found (css)
+ - dist/felix-auto.css [276:24 - 470:31] (195 lines, 1898 tokens)
+   dist/felix-auto.css [908:23 - 1102:31]
+Clone found (css)
+ - dist/felix-auto.css [301:9 - 307:4] (7 lines, 59 tokens)
+   dist/felix-complete.css [7987:28 - 7993:2]
+Clone found (css)
+ - dist/felix-auto.css [308:9 - 312:4] (5 lines, 51 tokens)
+   dist/felix-complete.css [7994:28 - 7998:2]
+Clone found (css)
+ - dist/felix-auto.css [313:9 - 317:4] (5 lines, 51 tokens)
+   dist/felix-complete.css [7999:28 - 8003:2]
+Clone found (css)
+ - dist/felix-auto.css [318:9 - 322:4] (5 lines, 51 tokens)
+   dist/felix-complete.css [8004:28 - 8008:2]
+Clone found (css)
+ - dist/felix-auto.css [323:9 - 327:4] (5 lines, 51 tokens)
+   dist/felix-complete.css [8009:28 - 8013:2]
+Clone found (css)
+ - dist/felix-auto.css [328:9 - 332:4] (5 lines, 51 tokens)
+   dist/felix-complete.css [8014:28 - 8018:2]
+Clone found (css)
+ - dist/felix-auto.css [364:9 - 372:4] (9 lines, 117 tokens)
+   dist/felix-complete.css [8050:28 - 8058:2]
+Clone found (css)
+ - dist/felix-auto.css [373:9 - 381:4] (9 lines, 56 tokens)
+   dist/felix-complete.css [8059:28 - 8067:2]
+Clone found (css)
+ - dist/felix-auto.css [386:54 - 394:24] (9 lines, 66 tokens)
+   dist/felix-auto.css [437:51 - 445:26]
+Clone found (css)
+ - dist/felix-auto.css [386:9 - 396:4] (11 lines, 80 tokens)
+   dist/felix-complete.css [8072:28 - 8082:2]
+Clone found (css)
+ - dist/felix-auto.css [409:11 - 418:6] (10 lines, 160 tokens)
+   dist/felix-complete.css [8095:30 - 8104:4]
+Clone found (css)
+ - dist/felix-auto.css [419:11 - 427:6] (9 lines, 68 tokens)
+   dist/felix-complete.css [8105:30 - 8113:4]
+Clone found (css)
+ - dist/felix-auto.css [437:11 - 448:6] (12 lines, 84 tokens)
+   dist/felix-complete.css [8123:30 - 8134:4]
+Clone found (css)
+ - dist/felix-auto.css [467:23 - 547:4] (81 lines, 1155 tokens)
+   dist/felix-complete.css [7582:57 - 7662:2]
+Clone found (css)
+ - dist/felix-auto.css [491:54 - 496:52] (6 lines, 79 tokens)
+   dist/felix-auto.css [1123:54 - 1128:52]
+Clone found (css)
+ - dist/felix-auto.css [549:36 - 562:30] (14 lines, 110 tokens)
+   dist/felix-auto.css [1181:35 - 1194:30]
+Clone found (css)
+ - dist/felix-auto.css [549:42 - 562:9] (14 lines, 102 tokens)
+   dist/felix-complete.css [7530:8 - 7543:9]
+Clone found (css)
+ - dist/felix-auto.css [562:36 - 571:30] (10 lines, 52 tokens)
+   dist/felix-auto.css [1194:35 - 1203:30]
+Clone found (css)
+ - dist/felix-auto.css [571:36 - 604:10] (34 lines, 280 tokens)
+   dist/felix-auto.css [1203:35 - 1236:10]
+Clone found (css)
+ - dist/felix-auto.css [572:3 - 604:8] (33 lines, 277 tokens)
+   dist/felix-complete.css [7552:1 - 7584:6]
+Clone found (css)
+ - dist/felix-auto.css [602:59 - 624:4] (23 lines, 300 tokens)
+   dist/felix-complete.css [7661:51 - 7683:2]
+Clone found (css)
+ - dist/felix-auto.css [616:58 - 620:40] (5 lines, 81 tokens)
+   dist/felix-auto.css [1247:75 - 1251:40]
+Clone found (css)
+ - dist/felix-auto.css [626:42 - 630:2] (5 lines, 62 tokens)
+   dist/felix-complete.css [7684:8 - 7688:2]
+Clone found (css)
+ - dist/felix-auto.css [632:3 - 652:4] (21 lines, 299 tokens)
+   dist/felix-complete.css [7689:1 - 7709:2]
+Clone found (css)
+ - dist/felix-auto.css [633:30 - 638:22] (6 lines, 114 tokens)
+   dist/felix-auto.css [1254:74 - 1259:22]
+Clone found (css)
+ - dist/felix-auto.css [644:57 - 654:30] (11 lines, 86 tokens)
+   dist/felix-auto.css [1268:51 - 1278:30]
+Clone found (css)
+ - dist/felix-auto.css [654:42 - 661:2] (8 lines, 50 tokens)
+   dist/felix-complete.css [7710:8 - 7717:2]
+Clone found (css)
+ - dist/felix-auto.css [663:3 - 669:4] (7 lines, 93 tokens)
+   dist/felix-complete.css [7718:1 - 7724:2]
+Clone found (css)
+ - dist/felix-auto.css [825:7 - 932:4] (108 lines, 2520 tokens)
+   dist/felix-complete.css [7879:5 - 7986:2]
+Clone found (css)
+ - dist/felix-auto.css [1101:9 - 1179:4] (79 lines, 1155 tokens)
+   dist/felix-complete.css [8209:28 - 8287:2]
+Clone found (css)
+ - dist/felix-auto.css [1266:9 - 1273:4] (8 lines, 66 tokens)
+   dist/felix-complete.css [8318:28 - 8325:2]
+Clone found (css)
+ - dist/felix-complete.css [187:14 - 191:11] (5 lines, 93 tokens)
+   dist/felix-complete.css [191:14 - 195:11]
+Clone found (css)
+ - dist/felix-complete.css [187:14 - 191:11] (5 lines, 93 tokens)
+   dist/felix-complete.css [195:14 - 199:11]
+Clone found (css)
+ - dist/felix-complete.css [187:14 - 191:11] (5 lines, 93 tokens)
+   dist/felix-complete.css [199:14 - 203:11]
+Clone found (css)
+ - dist/felix-complete.css [187:14 - 191:11] (5 lines, 93 tokens)
+   dist/felix-complete.css [203:14 - 207:11]
+Clone found (css)
+ - dist/felix-complete.css [1095:46 - 1099:4] (5 lines, 52 tokens)
+   dist/felix-complete.css [1106:46 - 1110:7]
+Clone found (css)
+ - dist/felix-complete.css [1208:49 - 1216:19] (9 lines, 78 tokens)
+   dist/felix-complete.css [2714:13 - 2722:19]
+Clone found (css)
+ - dist/felix-complete.css [1231:49 - 1242:8] (12 lines, 236 tokens)
+   dist/felix-complete.css [1331:20 - 1342:8]
+Clone found (css)
+ - dist/felix-complete.css [1237:219 - 1242:8] (6 lines, 61 tokens)
+   dist/felix-complete.css [1287:211 - 1292:8]
+Clone found (css)
+ - dist/felix-complete.css [1237:219 - 1242:8] (6 lines, 61 tokens)
+   dist/felix-complete.css [1398:215 - 1403:8]
+Clone found (css)
+ - dist/felix-complete.css [1237:219 - 1242:8] (6 lines, 61 tokens)
+   dist/felix-complete.css [1457:215 - 1462:8]
+Clone found (css)
+ - dist/felix-complete.css [1242:62 - 1248:10] (7 lines, 77 tokens)
+   dist/felix-complete.css [1342:19 - 1348:10]
+Clone found (css)
+ - dist/felix-complete.css [1248:56 - 1255:8] (8 lines, 85 tokens)
+   dist/felix-complete.css [1348:21 - 1355:8]
+Clone found (css)
+ - dist/felix-complete.css [1255:55 - 1262:8] (8 lines, 92 tokens)
+   dist/felix-complete.css [1355:19 - 1362:8]
+Clone found (css)
+ - dist/felix-complete.css [1266:397 - 1272:8] (7 lines, 66 tokens)
+   dist/felix-complete.css [1316:254 - 1322:8]
+Clone found (css)
+ - dist/felix-complete.css [1266:397 - 1272:8] (7 lines, 66 tokens)
+   dist/felix-complete.css [1366:270 - 1372:8]
+Clone found (css)
+ - dist/felix-complete.css [1266:404 - 1272:2] (7 lines, 63 tokens)
+   dist/felix-complete.css [2699:229 - 2705:2]
+Clone found (css)
+ - dist/felix-complete.css [1281:18 - 1292:2] (12 lines, 220 tokens)
+   dist/felix-complete.css [2664:13 - 2675:2]
+Clone found (css)
+ - dist/felix-complete.css [1288:28 - 1292:10] (5 lines, 51 tokens)
+   dist/felix-complete.css [1338:28 - 1342:10]
+Clone found (css)
+ - dist/felix-complete.css [1288:28 - 1292:10] (5 lines, 51 tokens)
+   dist/felix-complete.css [1399:28 - 1403:10]
+Clone found (css)
+ - dist/felix-complete.css [1288:28 - 1292:10] (5 lines, 51 tokens)
+   dist/felix-complete.css [1458:28 - 1462:10]
+Clone found (css)
+ - dist/felix-complete.css [1292:17 - 1298:4] (7 lines, 61 tokens)
+   dist/felix-complete.css [2675:12 - 2681:4]
+Clone found (css)
+ - dist/felix-complete.css [1298:19 - 1305:2] (8 lines, 69 tokens)
+   dist/felix-complete.css [2681:14 - 2688:2]
+Clone found (css)
+ - dist/felix-complete.css [1305:17 - 1312:2] (8 lines, 76 tokens)
+   dist/felix-complete.css [2688:12 - 2695:2]
+Clone found (css)
+ - dist/felix-complete.css [1317:31 - 1322:10] (6 lines, 51 tokens)
+   dist/felix-complete.css [1367:31 - 1372:10]
+Clone found (css)
+ - dist/felix-complete.css [1452:3 - 1462:2] (11 lines, 195 tokens)
+   dist/felix-complete.css [5535:3 - 5545:2]
+Clone found (css)
+ - dist/felix-complete.css [1468:66 - 1475:2] (8 lines, 58 tokens)
+   dist/felix-complete.css [5551:17 - 5558:2]
+Clone found (css)
+ - dist/felix-complete.css [1475:65 - 1482:2] (8 lines, 65 tokens)
+   dist/felix-complete.css [5558:15 - 5565:2]
+Clone found (css)
+ - dist/felix-complete.css [1762:25 - 1771:40] (10 lines, 99 tokens)
+   dist/felix-complete.css [1790:48 - 1799:40]
+Clone found (css)
+ - dist/felix-complete.css [1771:48 - 1775:27] (5 lines, 50 tokens)
+   dist/felix-complete.css [1779:72 - 1783:27]
+Clone found (css)
+ - dist/felix-complete.css [1806:25 - 1811:16] (6 lines, 52 tokens)
+   dist/felix-complete.css [1837:103 - 1842:16]
+Clone found (css)
+ - dist/felix-complete.css [1827:151 - 1833:4] (7 lines, 57 tokens)
+   dist/felix-complete.css [2403:114 - 2409:4]
+Clone found (css)
+ - dist/felix-complete.css [1874:21 - 1878:36] (5 lines, 64 tokens)
+   dist/felix-complete.css [6289:18 - 6293:36]
+Clone found (css)
+ - dist/felix-complete.css [1875:3 - 1879:9] (5 lines, 67 tokens)
+   dist/felix-complete.css [5270:3 - 5274:9]
+Clone found (css)
+ - dist/felix-complete.css [2049:18 - 2058:2] (10 lines, 77 tokens)
+   dist/felix-complete.css [5070:24 - 5079:2]
+Clone found (css)
+ - dist/felix-complete.css [2074:18 - 2078:2] (5 lines, 58 tokens)
+   dist/felix-complete.css [5093:78 - 5097:2]
+Clone found (css)
+ - dist/felix-complete.css [2145:71 - 2151:4] (7 lines, 60 tokens)
+   dist/felix-complete.css [2233:59 - 2239:4]
+Clone found (css)
+ - dist/felix-complete.css [2155:48 - 2172:2] (18 lines, 150 tokens)
+   dist/felix-complete.css [2243:40 - 2260:2]
+Clone found (css)
+ - dist/felix-complete.css [2179:49 - 2186:4] (8 lines, 75 tokens)
+   dist/felix-complete.css [2267:41 - 2274:4]
+Clone found (css)
+ - dist/felix-complete.css [2190:76 - 2196:4] (7 lines, 53 tokens)
+   dist/felix-complete.css [2278:71 - 2284:4]
+Clone found (css)
+ - dist/felix-complete.css [2206:1 - 2210:8] (5 lines, 62 tokens)
+   dist/felix-complete.css [2215:3 - 2219:11]
+Clone found (css)
+ - dist/felix-complete.css [2393:28 - 2400:24] (8 lines, 54 tokens)
+   dist/felix-complete.css [6679:32 - 6686:24]
+Clone found (css)
+ - dist/felix-complete.css [2403:103 - 2409:4] (7 lines, 60 tokens)
+   dist/felix-complete.css [6690:115 - 6696:4]
+Clone found (css)
+ - dist/felix-complete.css [2419:27 - 2425:4] (7 lines, 69 tokens)
+   dist/felix-complete.css [6706:31 - 6712:4]
+Clone found (css)
+ - dist/felix-complete.css [3279:24 - 3284:30] (6 lines, 86 tokens)
+   dist/felix-complete.css [5353:40 - 5358:30]
+Clone found (css)
+ - dist/felix-complete.css [3959:11 - 3968:9] (10 lines, 57 tokens)
+   dist/felix-complete.css [4076:11 - 4085:9]
+Clone found (css)
+ - dist/felix-complete.css [4036:47 - 4041:2] (6 lines, 58 tokens)
+   dist/felix-complete.css [4130:45 - 4135:2]
+Clone found (css)
+ - dist/felix-complete.css [4339:20 - 4344:10] (6 lines, 74 tokens)
+   dist/felix-complete.css [4349:26 - 4354:10]
+Clone found (css)
+ - dist/felix-complete.css [4380:21 - 4385:10] (6 lines, 74 tokens)
+   dist/felix-complete.css [4390:27 - 4395:10]
+Clone found (css)
+ - dist/felix-complete.css [4381:3 - 4387:15] (7 lines, 100 tokens)
+   dist/felix-complete.css [4508:3 - 4514:15]
+Clone found (css)
+ - dist/felix-complete.css [4392:23 - 4397:2] (6 lines, 71 tokens)
+   dist/felix-complete.css [4830:23 - 4835:2]
+Clone found (css)
+ - dist/felix-complete.css [4421:23 - 4426:10] (6 lines, 74 tokens)
+   dist/felix-complete.css [4431:29 - 4436:10]
+Clone found (css)
+ - dist/felix-complete.css [4462:23 - 4467:10] (6 lines, 74 tokens)
+   dist/felix-complete.css [4472:29 - 4477:10]
+Clone found (css)
+ - dist/felix-complete.css [4503:22 - 4512:10] (10 lines, 131 tokens)
+   dist/felix-complete.css [4824:10 - 4833:10]
+Clone found (css)
+ - dist/felix-complete.css [4879:76 - 4883:2] (5 lines, 50 tokens)
+   dist/felix-complete.css [5164:28 - 5168:2]
+Clone found (css)
+ - dist/felix-complete.css [4879:75 - 4883:2] (5 lines, 51 tokens)
+   dist/felix-complete.css [6149:41 - 6153:2]
+Clone found (css)
+ - dist/felix-complete.css [5161:8 - 5170:4] (10 lines, 82 tokens)
+   dist/felix-complete.css [6007:6 - 6016:4]
+Clone found (css)
+ - dist/felix-complete.css [5165:3 - 5170:4] (6 lines, 61 tokens)
+   dist/felix-complete.css [6150:3 - 6155:4]
+Clone found (css)
+ - dist/felix-complete.css [5192:48 - 5196:8] (5 lines, 66 tokens)
+   dist/felix-complete.css [6049:31 - 6053:6]
+Clone found (css)
+ - dist/felix-complete.css [5307:27 - 5313:7] (7 lines, 57 tokens)
+   dist/felix-complete.css [5455:35 - 5460:9]
+Clone found (css)
+ - dist/felix-complete.css [5340:28 - 5344:15] (5 lines, 60 tokens)
+   dist/felix-complete.css [5604:28 - 5608:15]
+Clone found (css)
+ - dist/felix-complete.css [5351:8 - 5361:7] (11 lines, 115 tokens)
+   dist/felix-complete.css [5610:11 - 5620:7]
+Clone found (css)
+ - dist/felix-complete.css [5361:8 - 5372:7] (12 lines, 143 tokens)
+   dist/felix-complete.css [5623:11 - 5634:7]
+Clone found (css)
+ - dist/felix-complete.css [5376:3 - 5380:7] (5 lines, 56 tokens)
+   dist/felix-complete.css [5993:3 - 5997:7]
+Clone found (css)
+ - dist/felix-complete.css [5586:26 - 5591:32] (6 lines, 52 tokens)
+   dist/felix-complete.css [6613:22 - 6618:32]
+Clone found (css)
+ - dist/felix-complete.css [5804:57 - 5809:2] (6 lines, 60 tokens)
+   dist/felix-complete.css [5970:31 - 5975:2]
+Clone found (css)
+ - dist/felix-complete.css [5876:26 - 5887:8] (12 lines, 176 tokens)
+   dist/felix-complete.css [5937:21 - 5947:10]
+Clone found (css)
+ - dist/felix-complete.css [6047:20 - 6052:79] (6 lines, 95 tokens)
+   dist/felix-complete.css [6167:27 - 6172:79]
+Clone found (css)
+ - dist/felix-complete.css [6101:19 - 6106:2] (6 lines, 54 tokens)
+   dist/felix-complete.css [6196:26 - 6201:2]
+Clone found (css)
+ - dist/felix-complete.css [6315:26 - 6321:18] (7 lines, 53 tokens)
+   dist/felix-complete.css [6331:25 - 6337:18]
+Clone found (css)
+ - dist/felix-complete.css [7066:1 - 8336:2] (1271 lines, 18143 tokens)
+   dist/felix.css [1:1 - 1271:2]
+Clone found (markdown)
+ - docs/accessibility-basis.en.md:markdown [52:31 - 124:3] (73 lines, 2025 tokens)
+   docs/accessibility-basis.sv.md:markdown [52:23 - 124:3]
+Clone found (bash)
+ - docs/create-a-site.en.md:bash [20:1 - 32:73] (4 lines, 72 tokens)
+   docs/create-a-site.sv.md:bash [20:1 - 32:81]
+Clone found (bash)
+ - docs/create-a-site.en.md:bash [33:1 - 43:54] (6 lines, 63 tokens)
+   docs/create-a-site.sv.md:bash [33:1 - 43:54]
+Clone found (mermaid)
+ - docs/create-a-site.en.md:mermaid [67:137 - 75:19] (7 lines, 116 tokens)
+   docs/create-a-site.sv.md:mermaid [67:150 - 75:19]
+Clone found (mermaid)
+ - docs/create-a-site.en.md:mermaid [67:137 - 71:13] (4 lines, 65 tokens)
+   docs/maintenance.en.md:mermaid [39:132 - 43:13]
+Clone found (mermaid)
+ - docs/create-a-site.en.md:mermaid [67:137 - 71:13] (4 lines, 65 tokens)
+   docs/maintenance.sv.md:mermaid [39:144 - 43:13]
+Clone found (mermaid)
+ - docs/create-a-site.en.md:mermaid [67:137 - 71:13] (4 lines, 65 tokens)
+   docs/release.en.md:mermaid [22:70 - 26:13]
+Clone found (mermaid)
+ - docs/create-a-site.en.md:mermaid [67:137 - 71:13] (4 lines, 65 tokens)
+   docs/release.sv.md:mermaid [22:77 - 26:13]
+Clone found (mermaid)
+ - docs/maintenance.en.md:mermaid [39:132 - 49:22] (9 lines, 162 tokens)
+   docs/maintenance.sv.md:mermaid [39:144 - 49:22]
+Clone found (mermaid)
+ - docs/maintenance.en.md:mermaid [39:132 - 46:10] (6 lines, 135 tokens)
+   docs/release.en.md:mermaid [22:70 - 29:10]
+Clone found (mermaid)
+ - docs/maintenance.en.md:mermaid [39:132 - 46:10] (6 lines, 135 tokens)
+   docs/release.sv.md:mermaid [22:77 - 29:10]
+Clone found (mermaid)
+ - docs/maintenance.en.md:mermaid [42:50 - 46:10] (4 lines, 91 tokens)
+   docs/tokens.en.md:mermaid [24:46 - 28:10]
+Clone found (vue)
+ - docs/patterns.en.md:vue [22:58 - 40:46] (14 lines, 86 tokens)
+   docs/patterns.sv.md:vue [22:55 - 40:46]
+Clone found (markdown)
+ - docs/release.en.md:markdown [65:188 - 71:67] (7 lines, 117 tokens)
+   docs/release.sv.md:markdown [65:188 - 71:67]
+Clone found (markdown)
+ - docs/release.en.md:markdown [108:317 - 114:26] (7 lines, 60 tokens)
+   docs/release.sv.md:markdown [108:345 - 114:26]
+Clone found (mermaid)
+ - docs/release.en.md:mermaid [22:70 - 32:17] (9 lines, 160 tokens)
+   docs/release.sv.md:mermaid [22:77 - 32:17]
+Clone found (markdown)
+ - docs/tokens.en.md:markdown [86:21 - 91:21] (6 lines, 72 tokens)
+   docs/tokens.sv.md:markdown [86:21 - 91:21]
+Clone found (markdown)
+ - docs/tokens.en.md:markdown [99:176 - 103:56] (5 lines, 83 tokens)
+   docs/tokens.sv.md:markdown [99:176 - 103:56]
+Clone found (mermaid)
+ - docs/tokens.en.md:mermaid [22:194 - 32:63] (9 lines, 159 tokens)
+   docs/tokens.sv.md:mermaid [22:214 - 32:63]
+Clone found (bash)
+ - docs/visual-parity-kit.en.md:bash [66:1 - 97:30] (18 lines, 93 tokens)
+   docs/visual-parity-kit.sv.md:bash [66:1 - 97:30]
+Clone found (javascript)
+ - docs/visual-parity-kit.en.md:javascript [14:1 - 56:65] (39 lines, 272 tokens)
+   docs/visual-parity-kit.sv.md:javascript [14:1 - 56:65]
+Clone found (yaml)
+ - docs/visual-parity-kit.en.md:yaml [110:1 - 126:46] (17 lines, 149 tokens)
+   docs/visual-parity-kit.sv.md:yaml [110:1 - 126:46]
+Clone found (typescript)
+ - e2e/a11y-behavior.spec.ts [1:48 - 16:11] (16 lines, 58 tokens)
+   e2e/a11y.spec.ts [2:54 - 17:11]
+Clone found (typescript)
+ - e2e/a11y.spec.ts [14:36 - 21:18] (8 lines, 53 tokens)
+   e2e/visual.spec.ts [14:36 - 21:18]
+Clone found (typescript)
+ - e2e/visual-cross.spec.ts [33:9 - 46:2] (14 lines, 89 tokens)
+   e2e/visual.spec.ts [19:77 - 32:2]
+Clone found (html)
+ - playground/src/components/ColorModeToggle.vue:html [209:17 - 227:27] (19 lines, 191 tokens)
+   playground/src/components/ColorModeToggle.vue:html [284:25 - 302:35]
+Clone found (html)
+ - playground/src/components/ColorModeToggle.vue:html [228:17 - 259:10] (32 lines, 103 tokens)
+   playground/src/components/ColorModeToggle.vue:html [303:25 - 334:22]
+Clone found (html)
+ - playground/src/components/ThemeToggle.vue:html [15:13 - 28:57] (14 lines, 67 tokens)
+   playground/src/components/ThemeToggle.vue:html [40:13 - 53:57]
+Clone found (html)
+ - playground/src/components/modals/FCardModalContent.vue:html [12:5 - 27:19] (13 lines, 60 tokens)
+   playground/src/components/modals/FModalContent.vue:html [13:5 - 28:19]
+Clone found (scss)
+ - playground/src/demos/files/FFileItemDemo.vue:scss [45:11 - 56:7] (11 lines, 63 tokens)
+   playground/src/demos/files/FileUploaderDemo.vue:scss [71:15 - 82:7]
+Clone found (scss)
+ - playground/src/demos/files/FFileItemDemo.vue:scss [45:25 - 56:2] (11 lines, 59 tokens)
+   playground/src/demos/navigation/FLayoutRightPanelDemo.vue:scss [67:25 - 78:2]
+Clone found (scss)
+ - playground/src/demos/forms/FLabelDemo.vue:scss [27:7 - 32:2] (6 lines, 53 tokens)
+   playground/src/demos/forms/FOutputFieldDemo.vue:scss [61:8 - 66:2]
+Clone found (typescript)
+ - playground/src/views/AccessibilityView.vue:typescript [29:22 - 39:2] (9 lines, 66 tokens)
+   scripts/accessibility-basis.ts [43:16 - 53:2]
+Clone found (typescript)
+ - playground/src/views/AccessibilityView.vue:typescript [33:1 - 39:2] (7 lines, 64 tokens)
+   scripts/accessibility-data.test.ts [37:1 - 43:2]
+Clone found (typescript)
+ - scripts/css.test.ts [96:56 - 113:10] (18 lines, 145 tokens)
+   scripts/css.test.ts [152:41 - 169:10]
+Clone found (typescript)
+ - scripts/fkui.ts [318:27 - 329:7] (12 lines, 84 tokens)
+   scripts/fkui.ts [376:1 - 387:7]
+Clone found (typescript)
+ - scripts/tokens-import.test.ts [25:1 - 37:9] (13 lines, 68 tokens)
+   scripts/tokens.test.ts [25:83 - 43:9]
+Clone found (typescript)
+ - scripts/tokens-import.test.ts [70:1 - 98:22] (29 lines, 184 tokens)
+   scripts/tokens.test.ts [43:126 - 72:22]
+Clone found (scss)
+ - src/theme/dark/_theme.scss [48:79 - 53:44] (6 lines, 77 tokens)
+   src/theme/light/_theme.scss [50:62 - 55:44]
+Clone found (scss)
+ - src/theme/dark/_theme.scss [67:33 - 74:6] (8 lines, 126 tokens)
+   src/theme/light/_theme.scss [86:33 - 93:6]
+Clone found (scss)
+ - src/theme/dark/_theme.scss [92:55 - 110:17] (19 lines, 119 tokens)
+   src/theme/light/_theme.scss [105:61 - 123:17]
+Clone found (scss)
+ - src/theme/dark/_variables.scss [49:54 - 56:52] (8 lines, 80 tokens)
+   src/theme/light/_variables.scss [49:54 - 56:52]
+Clone found (scss)
+ - src/theme/shared/_index.scss [193:51 - 198:47] (6 lines, 69 tokens)
+   src/theme/shared/_index.scss [265:56 - 270:51]
+Clone found (scss)
+ - src/theme/shared/_index.scss [224:18 - 232:32] (9 lines, 66 tokens)
+   src/theme/shared/_index.scss [300:49 - 308:32]
+Clone found (json)
+ - tokens/dark.json [2:362 - 491:26] (490 lines, 1297 tokens)
+   tokens/light.json [2:361 - 491:26]
+Clone found (json)
+ - tokens/dark.json [127:16 - 146:9] (20 lines, 55 tokens)
+   tokens/dark.json [147:18 - 166:9]
+Clone found (json)
+ - tokens/dark.json [127:16 - 145:10] (19 lines, 53 tokens)
+   tokens/dark.json [181:17 - 199:10]
+Clone found (json)
+ - tokens/dark.json [491:107 - 570:24] (80 lines, 201 tokens)
+   tokens/light.json [491:145 - 570:24]
+Clone found (json)
+ - tokens/dark.json [621:13 - 646:24] (26 lines, 71 tokens)
+   tokens/light.json [621:13 - 646:24]
+Clone found (json)
+ - tokens/dark.json [651:13 - 668:24] (18 lines, 51 tokens)
+   tokens/light.json [902:13 - 919:24]
+Clone found (json)
+ - tokens/dark.json [815:11 - 836:22] (22 lines, 55 tokens)
+   tokens/light.json [814:11 - 835:22]
+Clone found (json)
+ - tokens/dark.json [929:13 - 952:20] (24 lines, 61 tokens)
+   tokens/light.json [928:13 - 951:20]
+Clone found (json)
+ - tokens/dark.json [970:11 - 1238:2] (269 lines, 762 tokens)
+   tokens/light.json [971:11 - 1239:2]
+┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐
+│ Format     │ Files analyzed │ Total lines │ Total tokens │ Clones found │ Duplicated lines │ Duplicated tokens │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ bash       │ 12             │ 138         │ 1414         │ 3            │ 28 (20.29%)      │ 228 (16.12%)      │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ css        │ 5              │ 10910       │ 115801       │ 108          │ 3358 (30.78%)    │ 44903 (38.78%)    │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ html       │ 102            │ 2082        │ 16495        │ 4            │ 78 (3.75%)       │ 421 (2.55%)       │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ javascript │ 2              │ 78          │ 544          │ 1            │ 39 (50.00%)      │ 272 (50.00%)      │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ json       │ 4              │ 2563        │ 7058         │ 9            │ 968 (37.77%)     │ 2606 (36.92%)     │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ markdown   │ 28             │ 3907        │ 53544        │ 6            │ 105 (2.69%)      │ 2417 (4.51%)      │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ markup     │ 1              │ 16          │ 91           │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ mermaid    │ 8              │ 164         │ 1990         │ 11           │ 66 (40.24%)      │ 1218 (61.21%)     │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ scss       │ 41             │ 2987        │ 19100        │ 9            │ 84 (2.81%)       │ 712 (3.73%)       │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ text       │ 2              │ 34          │ 461          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ toml       │ 1              │ 75          │ 565          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ txt        │ 3              │ 310         │ 2957         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ typescript │ 81             │ 7065        │ 39435        │ 9            │ 126 (1.78%)      │ 811 (2.06%)       │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ vue        │ 104            │ 6364        │ 38707        │ 1            │ 14 (0.22%)       │ 86 (0.22%)        │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ yaml       │ 7              │ 612         │ 3224         │ 1            │ 17 (2.78%)       │ 149 (4.62%)       │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ Total:     │ 401            │ 37305       │ 301386       │ 162          │ 4883 (13.09%)    │ 53823 (17.86%)    │
+└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
+Found 162 clones.
+time: 45.144ms

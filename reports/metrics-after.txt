@@ -1,0 +1,5 @@
+LOC src:     1383 total
+LOC playground/src:     8243 total
+LOC scripts:     3558 total
+LOC docs md:     3215 total
+704K	dist

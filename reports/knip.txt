@@ -1,0 +1,15 @@
+Unused files (2)
+src/prebuilt/auto.scss   
+src/prebuilt/default.scss
+Unused devDependencies (1)
+@fkui/icon-lib-default  package.json:52:6
+Unused exports (4)
+componentStatuses       playground/src/componentStatus.ts:40:14
+THEME_STORAGE_KEY       playground/src/theme.ts:3:14           
+COLOR_MODE_STORAGE_KEY  playground/src/theme.ts:4:14           
+currentColorMode        playground/src/theme.ts:83:14          
+Unused exported types (4)
+ThemeName  type       e2e/lib/theme.ts:9:13            
+ColorMode  type       e2e/lib/theme.ts:10:13           
+NavAnchor  interface  playground/src/navigation.ts:5:18
+ColorMode  type       playground/src/theme.ts:7:13     
