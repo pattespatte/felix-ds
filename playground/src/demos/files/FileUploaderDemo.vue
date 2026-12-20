@@ -55,7 +55,7 @@ function remove(index: number): void {
             >
                 <template #row>
                     <button
-                        class="file-uploader-demo__remove"
+                        class="demo-link-button"
                         type="button"
                         @click="remove(index)"
                     >
@@ -67,26 +67,3 @@ function remove(index: number): void {
     </section>
 </template>
 
-<style scoped lang="scss">
-.file-uploader-demo__remove {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: var(--fkds-color-action-text-primary-default, #0865ae);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
-
-.file-uploader-demo__remove:hover {
-    text-decoration: none;
-}
-
-.file-uploader-demo__remove:focus-visible {
-    // Transparent, like upstream's focus pattern: forced-colors modes drop
-    // the box-shadow ring and paint this outline in a system colour instead.
-    outline: 3px solid transparent;
-    box-shadow: var(--f-focus-box-shadow);
-}
-</style>

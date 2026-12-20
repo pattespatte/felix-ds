@@ -21,7 +21,7 @@ const antalTotal = computed(() => antalVuxna.value + antalBarn.value);
                 <input
                     id="foutputfield-vuxna"
                     v-model.number="antalVuxna"
-                    class="output-demo__input"
+                    class="demo-input"
                     type="number"
                     min="0"
                 />
@@ -31,7 +31,7 @@ const antalTotal = computed(() => antalVuxna.value + antalBarn.value);
                 <input
                     id="foutputfield-barn"
                     v-model.number="antalBarn"
-                    class="output-demo__input"
+                    class="demo-input"
                     type="number"
                     min="0"
                 />
@@ -56,12 +56,5 @@ const antalTotal = computed(() => antalVuxna.value + antalBarn.value);
 .output-demo label {
     display: grid;
     gap: 0.25rem;
-}
-
-.output-demo__input {
-    padding: 0.5rem;
-    border: 1px solid var(--fkds-color-border-primary, #6e7689);
-    border-radius: var(--f-border-radius-medium, 8px);
-    font: inherit;
 }
 </style>

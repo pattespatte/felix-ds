@@ -18,16 +18,8 @@ import ComponentHeading from "../../components/ComponentHeading.vue";
                     <span :class="formatDescriptionClass">ÅÅÅÅMMDD-XXXX</span>
                 </template>
             </f-label>
-            <input id="flabel-organisationsnummer" class="label-demo__input" type="text" />
+            <input id="flabel-organisationsnummer" class="demo-input" type="text" />
         </div>
     </section>
 </template>
 
-<style scoped lang="scss">
-.label-demo__input {
-    padding: 0.5rem;
-    border: 1px solid var(--fkds-color-border-primary, #6e7689);
-    border-radius: var(--f-border-radius-medium, 8px);
-    font: inherit;
-}
-</style>

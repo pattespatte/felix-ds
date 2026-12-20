@@ -586,3 +586,38 @@ html[data-color-mode="dark"]:not(.theme-felix) .badge--default {
     align-items: center;
     margin-bottom: 1rem;
 }
+
+// Link-styled button for demos where a plain action link is called for
+// (remove-buttons in the file demos, the row links in the layout-panel demo).
+// Global, like the other demo scaffolding: shared verbatim by several demos,
+// so it lives here rather than copied per-file.
+.demo-link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--fkds-color-action-text-primary-default, #0865ae);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.demo-link-button:hover {
+    text-decoration: none;
+}
+
+.demo-link-button:focus-visible {
+    // Transparent, like upstream's focus pattern: forced-colors modes drop
+    // the box-shadow ring and paint this outline in a system colour instead.
+    outline: 3px solid transparent;
+    box-shadow: var(--f-focus-box-shadow);
+}
+
+// Bare text input for the CSS-only demos (label, output field): reads as a
+// plain FKUI-style input without bringing in the full field components.
+.demo-input {
+    padding: 0.5rem;
+    border: 1px solid var(--fkds-color-border-primary, #6e7689);
+    border-radius: var(--f-border-radius-medium, 8px);
+    font: inherit;
+}

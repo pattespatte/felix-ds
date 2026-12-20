@@ -42,7 +42,7 @@ function closePanel(): void {
                 <ul class="right-panel-demo__list">
                     <li v-for="item in items" :key="item.title">
                         <button
-                            class="right-panel-demo__link"
+                            class="demo-link-button"
                             type="button"
                             @click="openPanel(item)"
                         >
@@ -62,27 +62,5 @@ function closePanel(): void {
     list-style: none;
     display: grid;
     gap: 0.5rem;
-}
-
-.right-panel-demo__link {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: var(--fkds-color-action-text-primary-default, #0865ae);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
-
-.right-panel-demo__link:hover {
-    text-decoration: none;
-}
-
-.right-panel-demo__link:focus-visible {
-    // Transparent, like upstream's focus pattern: forced-colors modes drop
-    // the box-shadow ring and paint this outline in a system colour instead.
-    outline: 3px solid transparent;
-    box-shadow: var(--f-focus-box-shadow);
 }
 </style>

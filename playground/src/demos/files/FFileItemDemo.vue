@@ -27,7 +27,7 @@ function remove(index: number): void {
         >
             <template #row>
                 <button
-                    class="file-item-demo__remove"
+                    class="demo-link-button"
                     type="button"
                     @click="remove(index)"
                 >
@@ -42,28 +42,6 @@ function remove(index: number): void {
 </template>
 
 <style scoped lang="scss">
-.file-item-demo__remove {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: var(--fkds-color-action-text-primary-default, #0865ae);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
-
-.file-item-demo__remove:hover {
-    text-decoration: none;
-}
-
-.file-item-demo__remove:focus-visible {
-    // Transparent, like upstream's focus pattern: forced-colors modes drop
-    // the box-shadow ring and paint this outline in a system colour instead.
-    outline: 3px solid transparent;
-    box-shadow: var(--f-focus-box-shadow);
-}
-
 .file-item-demo__empty {
     color: var(--fkds-color-text-secondary, #585f71);
 }
