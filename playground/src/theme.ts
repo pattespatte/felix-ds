@@ -1,10 +1,10 @@
 import { ref } from "vue";
 
-export const THEME_STORAGE_KEY = "felix-playground-theme";
-export const COLOR_MODE_STORAGE_KEY = "felix-playground-color-mode";
+const THEME_STORAGE_KEY = "felix-playground-theme";
+const COLOR_MODE_STORAGE_KEY = "felix-playground-color-mode";
 
 export type ThemeName = "fkui" | "felix";
-export type ColorMode = "light" | "dark";
+type ColorMode = "light" | "dark";
 export type ColorModePreference = ColorMode | "system";
 
 function storedTheme(): ThemeName {
@@ -80,7 +80,7 @@ function setColorMode(mode: ColorMode): void {
     }
 }
 
-export const currentColorMode = ref<ColorMode>(
+const currentColorMode = ref<ColorMode>(
     resolveMode(storedMode() ?? "system"),
 );
 export const currentColorModePreference = ref<ColorModePreference>(

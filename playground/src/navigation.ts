@@ -2,7 +2,7 @@
 // views and their in-view anchors. Consumed by both the nav tree (App shell)
 // and the hash router, so links and routes can never drift apart.
 
-export interface NavAnchor {
+interface NavAnchor {
     /** Id of the target element inside the view – also the deep-link slug. */
     id: string;
     title: string;
