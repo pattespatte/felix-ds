@@ -315,7 +315,8 @@ const usage = `Användning:
   bun run fkui components:status   som ovan, men med status per rad
                                     (Produktionsklar i grönt, Deprekerad i rött)`;
 
-async function runVersion(): Promise<void> {
+/** Hämtar package.json och packumentet för varje @fkui-paket i den. */
+async function loadFkuiPackuments(): Promise<Map<string, Packument>> {
     const pkg = readJson(PACKAGE_JSON);
     const names = fkuiNames(pkg);
     if (names.length === 0) {
@@ -327,6 +328,13 @@ async function runVersion(): Promise<void> {
             packuments.set(name, await fetchPackument(name));
         }),
     );
+    return packuments;
+}
+
+async function runVersion(): Promise<void> {
+    const pkg = readJson(PACKAGE_JSON);
+    const packuments = await loadFkuiPackuments();
+    const names = [...packuments.keys()];
 
     const rows = names.map((name) => ({
         name,
@@ -375,16 +383,8 @@ async function runUpgrade(
     dryRun: boolean,
 ): Promise<void> {
     const pkg = readJson(PACKAGE_JSON);
-    const names = fkuiNames(pkg);
-    if (names.length === 0) {
-        fail("inga @fkui-paket hittades i package.json");
-    }
-    const packuments = new Map<string, Packument>();
-    await Promise.all(
-        names.map(async (name) => {
-            packuments.set(name, await fetchPackument(name));
-        }),
-    );
+    const packuments = await loadFkuiPackuments();
+    const names = [...packuments.keys()];
 
     let target: string;
     if (requested !== undefined) {
