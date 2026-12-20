@@ -159,6 +159,20 @@ const options: { value: ThemeName; labelFull: string; labelShort: string }[] = [
     color: var(--fkds-color-action-text-inverted-default, #ffffff);
 }
 
+// Grundtema: the checked segment stays in the header band's own colour
+// family. The band is green-700 in both colour modes and the unchecked
+// neighbour shows it through, so the fill steps one palette step darker
+// (green-800) instead of switching to the blue action colour – "selected"
+// reads as a deeper shade of the band, whichever theme owns it. The
+// grundtema's inverted-text token is near-black in dark mode (tuned for the
+// light blue fill) and would fail contrast on the dark green, so text and
+// the check glyph follow the header text token (white, >= 4.5:1 on
+// green-800); the segment border already uses the same token.
+.theme-toggle__input[value="fkui"]:checked + .theme-toggle__label {
+    background: var(--fkds-palette-color-green-800, #14432a);
+    color: var(--fkds-color-header-text-primary, #ffffff);
+}
+
 .theme-toggle__input:focus-visible + .theme-toggle__label {
     box-shadow: var(--f-focus-box-shadow);
     // Transparent, like upstream's focus pattern: forced-colors modes drop
@@ -172,7 +186,11 @@ const options: { value: ThemeName; labelFull: string; labelShort: string }[] = [
 // selection cue that does not depend on colour: an empty box versus a check
 // in the system text colour.
 @media (forced-colors: active) {
-    .theme-toggle__input:checked + .theme-toggle__label {
+    // The value-keyed variant repeats the grundtema selector so the system
+    // highlight pair also outranks its green fill here (same specificity,
+    // later in source).
+    .theme-toggle__input:checked + .theme-toggle__label,
+    .theme-toggle__input[value="fkui"]:checked + .theme-toggle__label {
         // Opted out so the fill stays: without it the marker would be the
         // only remaining cue, and the segment reads better with both.
         forced-color-adjust: none;
