@@ -267,9 +267,12 @@
         "code": {
           "$type": "fontFamily",
           "$value": [
+            "ui-monospace",
+            "Cascadia Code",
+            "Source Code Pro",
+            "Menlo",
             "Consolas",
-            "Liberation Mono",
-            "Courier",
+            "DejaVu Sans Mono",
             "monospace"
           ]
         }
